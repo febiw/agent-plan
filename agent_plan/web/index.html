@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Plan</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="global-header">
+    <a class="brand" href="/" aria-label="Agent Plan home"><span class="brand-mark" aria-hidden="true">ap</span>Agent Plan</a>
+    <span class="global-context">Projects <span>/</span> Local workspace</span>
+    <button id="new-item">+ Create</button>
+    <div class="global-actions"><span class="local-label">GIT-BACKED WORK TRACKING</span><span class="avatar" title="Local user" aria-label="Local user">L</span></div>
+  </header>
+  <div class="app-shell">
+    <aside class="project-sidebar" aria-label="Project navigation">
+      <div class="project-identity"><span id="project-key" class="project-mark" aria-hidden="true">AP</span><div><strong>Agent Plan</strong><span id="project-kind">Software project</span></div></div>
+      <p class="nav-heading">PLANNING</p>
+      <nav>
+        <button class="nav-item active" data-status="" aria-current="page"><span class="nav-icon list-icon" aria-hidden="true"></span>All work items<span id="nav-items" class="nav-count"></span></button>
+        <button class="nav-item" data-status="ready"><span class="nav-dot ready" aria-hidden="true"></span>Ready to start</button>
+        <button class="nav-item" data-status="in_progress"><span class="nav-dot in_progress" aria-hidden="true"></span>In progress</button>
+        <button class="nav-item" data-status="blocked"><span class="nav-dot blocked" aria-hidden="true"></span>Blocked</button>
+        <button class="nav-item" data-status="done"><span class="nav-dot done" aria-hidden="true"></span>Completed</button>
+      </nav>
+      <div class="sidebar-note"><strong>Built for agents. Kept in Git.</strong><p>Phases, epics, features and tasks. One readable file per work item.</p><span class="file-label">.work/items/</span></div>
+    </aside>
+    <div class="project-content">
+      <div class="project-heading">
+        <p class="breadcrumb">Projects <span>/</span> Agent Plan</p>
+        <div class="heading-line"><h1 id="view-title">All work items</h1><span id="summary" aria-live="polite"></span></div>
+        <div class="view-switch" aria-label="Project view"><button data-view="browser" class="active" aria-pressed="true">Issue browser</button><button data-view="board" aria-pressed="false">Kanban board</button></div>
+      </div>
+      <div id="demo-banner" class="demo-banner" role="note" hidden><strong>Demo project</strong> All work items, comments, statuses and completion evidence in this project are simulated examples, not the development backlog for Agent Plan.</div>
+      <div id="error" role="alert" hidden></div>
+      <section class="toolbar" aria-label="Filters">
+        <label class="search-label"><span class="sr-only">Search</span><input id="search" type="search" placeholder="Search work items"></label>
+        <label><span class="sr-only">Phase</span><select id="phase-filter"><option value="">All phases</option></select></label>
+        <label><span class="sr-only">Type</span><select id="type-filter"><option value="">All types</option><option value="phase">Phases</option><option value="epic">Epics</option><option value="feature">Features</option><option value="task">Tasks</option></select></label>
+        <label><span class="sr-only">Status</span><select id="filter"><option value="">All statuses</option><option value="pending">To do</option><option value="in_progress">In progress</option><option value="blocked">Blocked</option><option value="done">Done</option><option value="ready">Ready to start</option></select></label>
+        <button id="refresh" class="secondary">Refresh</button>
+      </section>
+      <section id="board-view" class="board-view" aria-label="Kanban board" hidden>
+        <p class="board-hint">Work items grouped by status. Open a card to view details or update its status.</p>
+        <div id="board" class="board"></div>
+      </section>
+      <main id="workspace" class="workspace">
+        <section class="work-panel" aria-label="Work items">
+          <div class="list-heading"><div class="list-modes" aria-label="Work item layout"><button data-mode="hierarchy" class="active" aria-pressed="true">Hierarchy</button><button data-mode="list" aria-pressed="false">List</button></div><label><span class="sr-only">Order by</span><select id="sort-order"><option value="created">Created first</option><option value="updated">Recently updated</option><option value="title">Title A-Z</option></select></label></div>
+          <div class="list-subheading"><span id="result-count"></span><div id="hierarchy-actions"><button id="expand-all" class="text-button">Expand</button><button id="collapse-all" class="text-button">Collapse</button></div></div>
+          <div id="tree"></div>
+          <button id="list-create" class="list-create">+ Create work item</button>
+        </section>
+        <aside id="detail" class="detail-panel" aria-label="Work item details"><div class="detail-empty"><h2>Select a work item</h2><p>Browse your plan, review its outcomes and move work forward.</p></div></aside>
+      </main>
+    </div>
+  </div>
+  <dialog id="create-dialog">
+    <form id="create-form">
+      <h2>Create work item</h2><p class="hint">Small pieces of work. Clear outcomes.</p>
+      <label>Type<select name="type" id="create-type"><option>phase</option><option>epic</option><option>feature</option><option>task</option></select></label>
+      <p id="create-id-hint" class="hint">The project assigns an ID automatically when you create the item.</p>
+      <label>Title<input name="title" required></label>
+      <label>Parent<select name="parent_id" id="create-parent"></select></label>
+      <label>Description<textarea name="description" rows="3"></textarea></label>
+      <label>Acceptance criteria (one per line)<textarea name="acceptance_criteria" rows="3"></textarea></label>
+      <label>Dependencies (comma-separated IDs)<input name="dependencies"></label>
+      <label>Actor<input name="actor" value="human" required></label>
+      <div class="actions"><button type="button" id="cancel-create" class="secondary">Cancel</button><button type="submit">Create</button></div>
+      <p id="create-error" role="alert"></p>
+    </form>
+  </dialog>
+</body>
+</html>
