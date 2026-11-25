@@ -1,34 +1,70 @@
 "use strict";
 
 const $ = (selector) => document.querySelector(selector);
-const STATUS_LABELS = { pending: "To do", in_progress: "In progress", blocked: "Blocked", done: "Done" };
-const VIEW_TITLES = { "": "All work items", ready: "Ready to start", in_progress: "In progress", blocked: "Blocked work", done: "Completed work", pending: "To do" };
+const STATUS = { pending: "To do", in_progress: "In progress", blocked: "Blocked", done: "Done" };
+const TYPE = { phase: "Phase", epic: "Epic", feature: "Feature", task: "Task" };
+const CHILD_TYPE = { phase: "epic", epic: "feature", feature: "task" };
+const PARENT_TYPE = { epic: "phase", feature: "epic", task: "feature" };
+const VIEWS = {
+  plan: ["Plan", "A living view of the work, from phases down to tasks."],
+  board: ["Board", "What is waiting, moving, stuck and finished."],
+  activity: ["Activity", "Recent progress and notes."],
+};
+const FILTERS = {
+  all: () => true,
+  active: (item) => item.status === "in_progress",
+  ready: (item) => item.ready && !item.children.length,
+  blocked: (item) => item.status === "blocked",
+  done: (item) => item.status === "done",
+};
+const NAME_KEY = "agent-plan.name";
+const SVG_NS = "http://www.w3.org/2000/svg";
+const ICONS = {
+  user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20c.6-3.6 3.6-5.5 7.5-5.5s6.9 1.9 7.5 5.5",
+  chevron: "M9 6l6 6-6 6",
+  phase: "M6 21V4M6 4h11l-2.5 4L17 12H6",
+  epic: "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5",
+  feature: "M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2-5.6-3.1-5.6 3.1 1.3-6.2L3 9.5l6.3-.7z",
+  task: "M5 12.5l4.5 4.5L19 7.5",
+  comment: "M4 5h16v11H9l-5 4z",
+  check: "M5 12.5l4.5 4.5L19 7.5",
+  minus: "M7 12h10",
+  close: "M6 6l12 12M18 6L6 18",
+};
+
+const state = { view: "plan", filter: "all", query: "", level: "feature", phase: "", selected: null, open: null, error: "" };
+const drafts = new Map();
 let items = [];
-let selectedId = null;
-let refreshPromise = null;
-let selectionRequest = 0;
-let collapsed = null;
-let mode = "hierarchy";
-let initialSelection = false;
-let phaseOptionsKey = "";
+let byId = new Map();
 let project = null;
-let view = "browser";
+let snapshot = "";
+let loaded = false;
+let queue = Promise.resolve();
 
-function showView(nextView) {
-  view = nextView;
-  $("#workspace").hidden = view !== "browser";
-  $("#board-view").hidden = view !== "board";
-  for (const button of document.querySelectorAll("[data-view]")) {
-    const active = button.dataset.view === view;
-    button.classList.toggle("active", active);
-    button.setAttribute("aria-pressed", String(active));
-  }
-}
+/* ---------- helpers ---------- */
 
-function element(tag, content, className) {
+function el(tag, content, className) {
   const node = document.createElement(tag);
   if (content !== undefined) node.textContent = content;
   if (className) node.className = className;
+  return node;
+}
+
+function icon(name) {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("class", "icon");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(SVG_NS, "path");
+  path.setAttribute("d", ICONS[name]);
+  svg.append(path);
+  return svg;
+}
+
+function button(label, className, onclick) {
+  const node = el("button", label, className);
+  node.type = "button";
+  node.onclick = onclick;
   return node;
 }
 
@@ -49,508 +85,664 @@ async function api(path, method = "GET", data) {
   return payload;
 }
 
-function itemPath(id) {
-  return `/api/items/${encodeURIComponent(id)}`;
+const itemPath = (id) => `/api/items/${encodeURIComponent(id)}`;
+const percent = (item) => Math.round((100 * item.progress.done) / item.progress.total);
+const fmtDate = (iso) => new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+
+function ago(iso) {
+  const seconds = Math.max(0, (Date.now() - Date.parse(iso)) / 1000);
+  if (seconds < 60) return "just now";
+  if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
+  if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`;
+  if (seconds < 7 * 86400) return `${Math.floor(seconds / 86400)}d ago`;
+  return fmtDate(iso);
 }
 
-function typeIcon(type) {
-  const icon = element("span", type[0].toUpperCase(), `type-icon ${type}`);
-  icon.title = type;
-  icon.setAttribute("aria-label", type);
-  return icon;
+function dayLabel(iso) {
+  const date = new Date(iso);
+  const today = new Date();
+  const yesterday = new Date(today.getTime() - 86400000);
+  if (date.toDateString() === today.toDateString()) return "Today";
+  if (date.toDateString() === yesterday.toDateString()) return "Yesterday";
+  return date.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
 }
 
-function statusBadge(status) {
-  return element("span", STATUS_LABELS[status], `badge ${status}`);
+function ancestors(item) {
+  const trail = [];
+  for (let parent = byId.get(item.parent_id); parent; parent = byId.get(parent.parent_id)) trail.unshift(parent);
+  return trail;
 }
 
-function renderPhaseOptions() {
-  const phases = items.filter((item) => item.type === "phase");
-  const key = JSON.stringify(phases.map((item) => [item.id, item.title]));
-  if (key === phaseOptionsKey) return;
-  phaseOptionsKey = key;
-  const select = $("#phase-filter");
-  const selected = select.value;
-  const all = element("option", "All phases");
-  all.value = "";
-  select.replaceChildren(all);
-  for (const phase of phases) {
-    const option = element("option", phase.title);
-    option.value = phase.id;
-    select.append(option);
+function doneAt(item) {
+  for (const event of [...item.history].reverse()) {
+    if (event.changes.status && event.changes.status.to === "done") return event.at;
   }
-  if (phases.some((phase) => phase.id === selected)) select.value = selected;
+  return item.updated_at;
 }
 
-function renderTree() {
-  renderPhaseOptions();
-  if (collapsed === null) collapsed = new Set(items.filter((item) => item.type === "epic" || item.type === "feature").map((item) => item.id));
-  const query = $("#search").value.toLowerCase().trim();
-  const status = $("#filter").value;
-  const phase = $("#phase-filter").value;
-  const type = $("#type-filter").value;
-  const byId = new Map(items.map((item) => [item.id, item]));
-  const order = $("#sort-order").value;
-  const ordered = [...items].sort((a, b) => {
-    if (order === "title") return a.title.localeCompare(b.title) || a.id.localeCompare(b.id);
-    if (order === "updated") return b.updated_at.localeCompare(a.updated_at) || a.id.localeCompare(b.id);
-    return a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id);
-  });
-  function phaseId(item) {
-    while (item.parent_id) item = byId.get(item.parent_id);
-    return item.id;
-  }
-  const matches = new Set(ordered.filter((item) =>
-    `${item.id} ${item.title} ${item.description}`.toLowerCase().includes(query) &&
-    (!status || (status === "ready" ? item.ready : item.status === status)) &&
-    (!phase || phaseId(item) === phase) && (!type || item.type === type)
-  ).map((item) => item.id));
-  renderBoard(ordered.filter((item) => matches.has(item.id)), byId);
-  const visible = new Set(matches);
-  for (const id of matches) {
-    let parent = byId.get(id).parent_id;
-    while (parent) {
-      visible.add(parent);
-      parent = byId.get(parent).parent_id;
-    }
-  }
-  const forceOpen = Boolean(query || status || type);
-  function row(item, expandable) {
-    const entry = element("div", undefined, `work-entry${selectedId === item.id ? " selected" : ""}${matches.has(item.id) ? "" : " context-row"}`);
-    if (expandable) {
-      const toggle = element("button", undefined, "tree-toggle");
-      const expanded = forceOpen || !collapsed.has(item.id);
-      toggle.setAttribute("aria-expanded", String(expanded));
-      toggle.setAttribute("aria-label", `${expanded ? "Collapse" : "Expand"} ${item.id}`);
-      toggle.append(element("span", undefined, "chevron"));
-      toggle.disabled = forceOpen;
-      toggle.onclick = () => {
-        if (collapsed.has(item.id)) collapsed.delete(item.id);
-        else collapsed.add(item.id);
-        renderTree();
-      };
-      entry.append(toggle);
-    } else if (mode === "hierarchy") {
-      entry.append(element("span", undefined, "toggle-spacer"));
-    }
-    const button = element("button", undefined, "work-row");
-    button.dataset.itemId = item.id;
-    button.setAttribute("aria-pressed", String(selectedId === item.id));
-    button.title = `${item.type}: ${item.title}`;
-    const heading = element("span", undefined, "row-heading");
-    heading.append(typeIcon(item.type), element("span", item.id, "row-key"));
-    const badges = element("span", undefined, "row-badges");
-    badges.append(statusBadge(item.status));
-    if (item.ready) badges.append(element("span", "Ready", "badge ready"));
-    heading.append(badges);
-    button.append(heading, element("span", item.title, "row-title"));
-    if (item.blocked_by.length) {
-      const blocker = element("span", `Waiting on ${item.blocked_by.length} prerequisite${item.blocked_by.length === 1 ? "" : "s"}`, "row-blocker");
-      blocker.title = item.blocked_by.join(", ");
-      button.append(blocker);
-    }
-    button.onclick = () => selectItem(item.id).catch(report);
-    entry.append(button);
-    return entry;
-  }
-  function level(parent) {
-    const group = element("div", undefined, parent ? "tree-level" : "");
-    for (const item of ordered.filter((entry) => entry.parent_id === parent && visible.has(entry.id))) {
-      const children = items.some((entry) => entry.parent_id === item.id && visible.has(entry.id));
-      group.append(row(item, children));
-      if (children && (forceOpen || !collapsed.has(item.id))) group.append(level(item.id));
-    }
-    return group;
-  }
-  const tree = $("#tree");
-  tree.replaceChildren();
-  if (mode === "hierarchy") tree.append(level(null));
-  else for (const item of ordered.filter((entry) => matches.has(entry.id))) tree.append(row(item, false));
-  if (!matches.size) tree.append(element("p", items.length ? "No matching work items. Try changing the filters." : "No work items yet. Create a phase to start.", "empty-state"));
-  $("#summary").textContent = `${items.length} work items / ${items.filter((item) => item.status === "done").length} done`;
-  $("#result-count").textContent = `${matches.size} result${matches.size === 1 ? "" : "s"}${mode === "hierarchy" && (query || status || type) ? " + parent context" : ""}`;
-  $("#nav-items").textContent = items.length;
-  $("#view-title").textContent = VIEW_TITLES[status];
-  $("#hierarchy-actions").hidden = mode !== "hierarchy";
-  $("#expand-all").disabled = forceOpen;
-  $("#collapse-all").disabled = forceOpen;
-  for (const nav of document.querySelectorAll("[data-status]")) {
-    const active = nav.dataset.status === status;
-    nav.classList.toggle("active", active);
-    if (active) nav.setAttribute("aria-current", "page");
-    else nav.removeAttribute("aria-current");
-  }
-  for (const control of document.querySelectorAll("[data-mode]")) {
-    control.classList.toggle("active", control.dataset.mode === mode);
-    control.setAttribute("aria-pressed", String(control.dataset.mode === mode));
-  }
+const textMatch = (item) => !state.query || `${item.id} ${item.title} ${item.description}`.toLowerCase().includes(state.query);
+
+/* ---------- small building blocks ---------- */
+
+function pill(status) {
+  return el("span", STATUS[status], `pill ${status}`);
 }
 
-function renderBoard(matchingItems, byId) {
-  const board = $("#board");
-  board.replaceChildren();
-  for (const [status, label] of Object.entries(STATUS_LABELS)) {
-    const column = element("section", undefined, "board-column");
-    column.dataset.status = status;
-    column.setAttribute("aria-label", label);
-    const entries = matchingItems.filter((item) => item.status === status);
-    const heading = element("div", undefined, "board-column-heading");
-    heading.append(element("h2", label), element("span", String(entries.length), "column-count"));
-    column.append(heading);
-    for (const item of entries) {
-      const card = element("button", undefined, `board-card${selectedId === item.id ? " selected" : ""}`);
-      card.dataset.itemId = item.id;
-      card.append(element("span", item.title, "card-title"));
-      if (item.parent_id) card.append(element("span", byId.get(item.parent_id).title, "card-parent"));
-      const footer = element("span", undefined, "card-footer");
-      footer.append(typeIcon(item.type), element("span", item.id));
-      if (item.ready) footer.append(element("span", "Ready", "badge ready"));
-      card.append(footer);
-      if (item.blocked_by.length) card.append(element("span", `Waiting on ${item.blocked_by.length} prerequisite${item.blocked_by.length === 1 ? "" : "s"}`, "card-blocker"));
-      card.onclick = () => selectItem(item.id).catch(report);
-      column.append(card);
-    }
-    if (!entries.length) column.append(element("p", "No matching work items", "empty-state"));
-    board.append(column);
-  }
+function stateDot(status) {
+  const dot = el("span", undefined, `state ${status}`);
+  if (status === "done") dot.append(icon("check"));
+  if (status === "blocked") dot.append(icon("minus"));
+  dot.title = STATUS[status];
+  return dot;
 }
 
-async function refresh(reloadDetail = false) {
-  if (refreshPromise) {
-    await refreshPromise;
-    if (reloadDetail) return refresh(true);
-    return;
-  }
-  refreshPromise = (async () => {
-    const [itemData, projectData] = await Promise.all([api("/api/items"), api("/api/project")]);
-    items = itemData.items;
-    project = projectData;
-    $("#project-key").textContent = project.key;
-    $("#project-kind").textContent = project.is_demo ? "Simulated demo project" : "Software project";
-    $("#demo-banner").hidden = !project.is_demo;
-    renderTree();
-    if (!initialSelection && items.length) {
-      initialSelection = true;
-      await selectItem(location.hash ? decodeURIComponent(location.hash.slice(1)) : items[0].id, false, false);
-    } else if (reloadDetail && selectedId) {
-      await selectItem(selectedId, false, false);
-    }
-    if (reloadDetail) $("#error").hidden = true;
-  })();
-  try {
-    await refreshPromise;
-  } finally {
-    refreshPromise = null;
-  }
+function tile(type) {
+  const node = el("span", undefined, `tile ${type}`);
+  node.append(icon(type));
+  node.title = TYPE[type];
+  return node;
 }
 
-function linkedItem(id, label = id) {
-  const link = element("a", label, "link-button");
-  link.href = `#${encodeURIComponent(id)}`;
-  link.onclick = (event) => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    selectItem(id).catch(report);
-  };
+function bar(value) {
+  const track = el("span", undefined, `bar${value === 100 ? " full" : ""}`);
+  const fill = el("span", undefined, "fill");
+  fill.style.width = `${value}%`;
+  track.append(fill);
+  track.setAttribute("aria-hidden", "true");
+  return track;
+}
+
+// Only name a wait the item introduces itself; inherited waits are implied by its parent.
+function hint(item, leafOnly = true) {
+  if (item.status === "done") return null;
+  const parent = byId.get(item.parent_id);
+  const inherited = new Set(parent ? parent.blocked_by : []);
+  const own = item.blocked_by.filter((id) => !inherited.has(id));
+  if (own.length) {
+    const names = own.map((id) => byId.get(id).title);
+    const tag = el("span", own.length === 1 ? `Waiting on ${names[0]}` : `Waiting on ${own.length} items`, "tag waiting");
+    tag.title = names.join("\n");
+    return tag;
+  }
+  if (item.ready && (!leafOnly || !item.children.length)) return el("span", "Up next", "tag next");
+  return null;
+}
+
+function itemLink(item, label = item.title) {
+  const link = button(label, "item-link", () => select(item.id));
+  link.title = `${TYPE[item.type]} ${item.id}`;
   return link;
 }
 
-async function selectItem(id, updateHistory = true, openBrowser = true) {
-  const request = ++selectionRequest;
-  const item = await api(itemPath(id));
-  if (request !== selectionRequest) return;
-  if (updateHistory && location.hash !== `#${encodeURIComponent(id)}`) {
-    history.pushState(null, "", `#${encodeURIComponent(id)}`);
-  } else if (!location.hash) {
-    history.replaceState(null, "", `#${encodeURIComponent(id)}`);
-  }
-  selectedId = id;
-  if (openBrowser) showView("browser");
-  const byId = new Map(items.map((entry) => [entry.id, entry]));
-  let parent = item.parent_id;
-  while (parent && byId.has(parent)) {
-    collapsed.delete(parent);
-    parent = byId.get(parent).parent_id;
-  }
-  renderTree();
-  renderDetail(item);
-  $("#detail").scrollTop = 0;
-}
+/* ---------- plan view ---------- */
 
-function propertyList(entries) {
-  const list = element("dl", undefined, "property-list");
-  for (const [label, value] of entries) {
-    list.append(element("dt", label));
-    const definition = element("dd");
-    if (typeof value === "string") definition.textContent = value;
-    else definition.append(value);
-    list.append(definition);
-  }
-  return list;
-}
+function renderPlan(root) {
+  const filtering = state.filter !== "all" || Boolean(state.query);
+  const hits = new Set(items.filter((item) => FILTERS[state.filter](item) && textMatch(item)).map((item) => item.id));
+  const visible = new Set(hits);
+  for (const id of hits) for (const parent of ancestors(byId.get(id))) visible.add(parent.id);
 
-function renderDetail(item) {
-  const panel = $("#detail");
-  const byId = new Map(items.map((entry) => [entry.id, entry]));
-  const topline = element("div", undefined, "detail-topline");
-  const breadcrumb = element("nav", undefined, "issue-breadcrumb");
-  breadcrumb.setAttribute("aria-label", "Work item ancestry");
-  const ancestors = [];
-  let parent = item.parent_id;
-  while (parent) {
-    const ancestor = byId.get(parent);
-    ancestors.unshift(ancestor);
-    parent = ancestor.parent_id;
-  }
-  for (const ancestor of ancestors) {
-    const link = linkedItem(ancestor.id, ancestor.title);
-    link.title = `${ancestor.type}: ${ancestor.id}`;
-    const separator = element("span", "/", "breadcrumb-separator");
-    separator.setAttribute("aria-hidden", "true");
-    breadcrumb.append(link, separator);
-  }
-  const current = element("span", item.id, "current-issue");
-  current.setAttribute("aria-current", "page");
-  breadcrumb.append(current);
-  topline.append(typeIcon(item.type), breadcrumb);
-  const close = element("button", "x", "icon-button");
-  close.setAttribute("aria-label", "Close work item details");
-  close.onclick = () => {
-    selectionRequest += 1;
-    selectedId = null;
-    panel.replaceChildren(element("div", "Select a work item to view its details.", "detail-empty"));
-    renderTree();
-  };
-  topline.append(close);
-  panel.replaceChildren(topline, element("h2", item.title));
-  const statusForm = element("form", undefined, "status-form");
-  const statusLabel = element("label", "Status");
-  const status = element("select");
-  for (const [value, label] of Object.entries(STATUS_LABELS)) {
-    const option = element("option", label);
-    option.value = value;
-    option.selected = item.status === value;
-    status.append(option);
-  }
-  statusLabel.append(status);
-  const actorLabel = element("label", "Actor");
-  const actor = element("input");
-  actor.value = "human";
-  actor.required = true;
-  actorLabel.append(actor);
-  const save = element("button", "Update status", "secondary");
-  save.type = "submit";
-  const commentShortcut = element("button", "Comment", "secondary");
-  commentShortcut.type = "button";
-  statusForm.append(statusLabel, actorLabel, save, commentShortcut);
-  statusForm.onsubmit = async (event) => {
-    event.preventDefault();
-    save.disabled = true;
-    try {
-      await api(itemPath(item.id), "PATCH", { status: status.value, actor: actor.value, revision: item.revision });
-      await refresh(true);
-    } catch (error) { report(error); } finally { save.disabled = false; }
-  };
-  panel.append(statusForm);
-  const layout = element("div", undefined, "detail-layout");
-  const content = element("div", undefined, "detail-main");
-  const properties = element("div", undefined, "detail-properties");
-  properties.append(element("h3", "Details"), propertyList([
-    ["Type", item.type[0].toUpperCase() + item.type.slice(1)],
-    ["Status", statusBadge(item.status)],
-    ["Parent", item.parent_id ? linkedItem(item.parent_id) : "Top-level milestone"],
-    ["Revision", String(item.revision)],
-  ]));
-  properties.append(element("h3", "Progress"));
-  const progress = element("progress");
-  progress.max = item.progress.total;
-  progress.value = item.progress.done;
-  progress.setAttribute("aria-label", `${item.progress.done} of ${item.progress.total} leaf items complete`);
-  properties.append(progress, element("p", `${item.progress.done} of ${item.progress.total} leaf items complete`, "metadata"));
-  if (item.type !== "task") properties.append(element("p", "Parent closure is explicit, not automatic.", "metadata"));
-  properties.append(element("h3", "Dates"), propertyList([
-    ["Created", new Date(item.created_at).toLocaleString()],
-    ["Updated", new Date(item.updated_at).toLocaleString()],
-  ]));
-  content.append(element("h3", "Description"), element("p", item.description || "No description yet.", "description"));
-  content.append(element("h3", "Acceptance criteria"));
-  const criteria = element("ul");
-  for (const criterion of item.acceptance_criteria) criteria.append(element("li", criterion));
-  content.append(criteria.childNodes.length ? criteria : element("p", "Not yet defined.", "metadata"));
-  content.append(element("h3", "Dependencies"));
-  const dependencies = element("div", undefined, "child-links");
-  for (const id of item.dependencies) dependencies.append(linkedItem(id));
-  content.append(item.dependencies.length ? dependencies : element("p", "No direct dependencies.", "metadata"));
-  if (item.blocked_by.length) content.append(element("p", `Unfinished prerequisites (including parent prerequisites): ${item.blocked_by.join(", ")}`, "dependency-note"));
-  if (item.children.length) {
-    const childrenSection = element("section", undefined, "child-items");
-    childrenSection.setAttribute("aria-label", "Child work items");
-    childrenSection.append(element("h3", "Child work items"));
-    const children = element("ul", undefined, "child-item-list");
-    for (const id of item.children) {
-      const child = byId.get(id);
-      const row = element("li", undefined, "child-item-row");
-      const link = linkedItem(id);
-      link.append(element("span", child.title, "child-item-title"));
-      row.append(typeIcon(child.type), link, statusBadge(child.status));
-      children.append(row);
+  function row(item) {
+    const kids = item.children.map((id) => byId.get(id)).filter((child) => visible.has(child.id));
+    const open = kids.length > 0 && (filtering || state.open.has(item.id));
+    const wrap = el("div", undefined, `node ${item.type}${hits.has(item.id) ? "" : " context"}${item.id === state.selected ? " selected" : ""}`);
+    const head = el("div", undefined, "node-head");
+    if (kids.length) {
+      const toggle = button(undefined, "toggle", () => {
+        if (state.open.has(item.id)) state.open.delete(item.id);
+        else state.open.add(item.id);
+        renderMain();
+      });
+      toggle.append(icon("chevron"));
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", `${open ? "Collapse" : "Expand"} ${item.title}`);
+      toggle.disabled = filtering;
+      head.append(toggle);
+    } else if (item.type !== "task") {
+      head.append(el("span", undefined, "toggle-spacer"));
     }
-    childrenSection.append(children);
-    content.append(childrenSection);
+    head.append(planButton(item));
+    wrap.append(head);
+    if (open) {
+      const box = el("div", undefined, "children");
+      for (const child of kids) box.append(row(child));
+      wrap.append(box);
+    }
+    return wrap;
   }
-  content.append(element("h3", "Activity"));
-  const tabs = element("div", undefined, "activity-tabs");
-  const commentsTab = element("button", "Comments", "active");
-  const historyTab = element("button", "History");
-  const commentsPanel = element("section", undefined, "comments-panel");
-  const historyPanel = element("section", undefined, "history-panel");
-  commentsPanel.setAttribute("aria-label", "Comments");
-  historyPanel.setAttribute("aria-label", "History");
-  historyPanel.hidden = true;
-  function activityTab(showComments) {
-    commentsPanel.hidden = !showComments;
-    historyPanel.hidden = showComments;
-    commentsTab.classList.toggle("active", showComments);
-    historyTab.classList.toggle("active", !showComments);
-    commentsTab.setAttribute("aria-pressed", String(showComments));
-    historyTab.setAttribute("aria-pressed", String(!showComments));
+
+  const tree = el("div", undefined, "tree");
+  for (const item of items.filter((entry) => !entry.parent_id && visible.has(entry.id))) tree.append(row(item));
+  if (!visible.size) {
+    tree.append(empty(items.length ? "Nothing matches. Try a different filter or search." : "No plan yet. Create a phase to get started."));
   }
-  commentsTab.setAttribute("aria-pressed", "true");
-  historyTab.setAttribute("aria-pressed", "false");
-  commentsTab.onclick = () => activityTab(true);
-  historyTab.onclick = () => activityTab(false);
-  tabs.append(commentsTab, historyTab);
-  if (!item.comments.length) commentsPanel.append(element("p", "No comments yet. Add a progress note or decision.", "metadata"));
-  for (const comment of item.comments) {
-    const node = element("div", undefined, "comment");
-    const avatar = element("span", comment.actor.slice(0, 2).toUpperCase(), "avatar");
-    avatar.setAttribute("aria-hidden", "true");
-    const contents = element("div", undefined, "comment-content");
-    contents.append(element("p", `${comment.actor} / ${new Date(comment.at).toLocaleString()}`, "metadata"));
-    contents.append(element("p", comment.body, "comment-body"));
-    node.append(avatar, contents);
-    commentsPanel.append(node);
-  }
-  const commentForm = element("form", undefined, "comment-form");
-  const commentLabel = element("label", "Progress note, decision or evidence");
-  const body = element("textarea");
-  body.required = true;
-  body.rows = 3;
-  commentLabel.append(body);
-  const submit = element("button", "Add comment");
-  submit.type = "submit";
-  commentForm.append(commentLabel, submit);
-  commentForm.onsubmit = async (event) => {
-    event.preventDefault();
-    submit.disabled = true;
-    try {
-      await api(itemPath(item.id) + "/comments", "POST", { body: body.value, actor: actor.value, revision: item.revision });
-      await refresh(true);
-    } catch (error) { report(error); } finally { submit.disabled = false; }
-  };
-  commentShortcut.onclick = () => {
-    activityTab(true);
-    body.scrollIntoView({ behavior: "smooth", block: "center" });
-    body.focus({ preventScroll: true });
-  };
-  commentsPanel.append(commentForm);
-  for (const event of [...item.history].reverse()) {
-    const node = element("details", undefined, "event");
-    const label = event.action === "created" ? "Created work item" : event.action === "commented" ? "Added a comment" : event.changes.status ? `Status: ${STATUS_LABELS[event.changes.status.from]} to ${STATUS_LABELS[event.changes.status.to]}` : "Updated details";
-    node.append(element("summary", `${label} / ${event.actor} / r${event.revision}`));
-    node.append(element("p", new Date(event.at).toLocaleString(), "metadata"));
-    node.append(element("pre", JSON.stringify(event.changes, null, 2)));
-    historyPanel.append(node);
-  }
-  content.append(tabs, commentsPanel, historyPanel);
-  layout.append(content, properties);
-  panel.append(layout);
+  root.append(tree);
 }
 
-function parentOptions() {
-  const types = { epic: "phase", feature: "epic", task: "feature" };
+function planButton(item) {
+  const node = button(undefined, "node-main", () => select(item.id));
+  if (item.id === state.selected) node.setAttribute("aria-current", "true");
+  const text = el("span", undefined, "node-text");
+  text.append(el("span", item.title, "node-title"));
+  if (item.type !== "task" && item.description) text.append(el("span", item.description, "node-desc"));
+  const meta = el("span", undefined, "node-meta");
+  const note = hint(item);
+  if (note) meta.append(note);
+  meta.append(pill(item.status));
+  if (item.children.length) meta.append(bar(percent(item)), el("span", `${percent(item)}%`, "pct"));
+  else meta.append(el("span", item.status === "done" ? fmtDate(doneAt(item)) : "", "when"));
+  node.append(item.type === "task" ? stateDot(item.status) : tile(item.type), text, meta);
+  return node;
+}
+
+/* ---------- board view ---------- */
+
+function renderBoard(root) {
+  const phases = items.filter((item) => !item.parent_id);
+  const select = $("#board-phase");
+  const wanted = JSON.stringify(phases.map((phase) => [phase.id, phase.title]));
+  if (select.dataset.options !== wanted) {
+    select.dataset.options = wanted;
+    select.replaceChildren(new Option("All phases", ""), ...phases.map((phase) => new Option(phase.title, phase.id)));
+  }
+  select.value = phases.some((phase) => phase.id === state.phase) ? state.phase : "";
+  state.phase = select.value;
+
+  const cards = items.filter((item) =>
+    item.type === state.level && textMatch(item) && (!state.phase || (ancestors(item)[0] || item).id === state.phase));
+  const board = el("div", undefined, "board");
+  for (const status of Object.keys(STATUS)) {
+    const column = el("section", undefined, `column ${status}`);
+    const list = cards.filter((item) => item.status === status);
+    const head = el("div", undefined, "column-head");
+    head.append(stateDot(status), el("h2", STATUS[status]), el("span", String(list.length), "count"));
+    column.append(head);
+    for (const item of list) column.append(boardCard(item));
+    if (!list.length) column.append(el("p", "Nothing here", "column-empty"));
+    board.append(column);
+  }
+  root.append(board);
+}
+
+function boardCard(item) {
+  const card = button(undefined, `card${item.id === state.selected ? " selected" : ""}`, () => select(item.id));
+  const parent = byId.get(item.parent_id);
+  if (parent) card.append(el("span", parent.title, "card-trail"));
+  card.append(el("span", item.title, "card-title"));
+  const foot = el("span", undefined, "card-foot");
+  if (item.children.length) {
+    const progress = el("span", undefined, "card-progress");
+    progress.append(bar(percent(item)), el("span", `${item.progress.done}/${item.progress.total}`, "pct"));
+    foot.append(progress);
+  }
+  const note = hint(item, false);
+  if (note) foot.append(note);
+  if (foot.childNodes.length) card.append(foot);
+  return card;
+}
+
+/* ---------- activity view ---------- */
+
+function statusVerb(from, to) {
+  if (to === "done") return "Completed";
+  if (to === "in_progress") return "Started";
+  if (to === "blocked") return "Blocked";
+  return from === "done" ? "Reopened" : "Moved back to To do";
+}
+
+function renderActivity(root) {
+  const entries = [];
+  for (const item of items.filter(textMatch)) {
+    for (const event of item.history) {
+      if (event.action === "commented" || (event.action === "updated" && event.changes.status)) entries.push({ item, event });
+    }
+  }
+  entries.sort((a, b) => b.event.at.localeCompare(a.event.at));
+  const feed = el("div", undefined, "feed");
+  let day = "";
+  for (const { item, event } of entries.slice(0, 100)) {
+    const label = dayLabel(event.at);
+    if (label !== day) {
+      day = label;
+      feed.append(el("h2", label, "day"));
+    }
+    const entry = el("div", undefined, "feed-item");
+    const comment = event.action === "commented";
+    const lead = comment ? el("span", undefined, "bubble") : stateDot(event.changes.status.to);
+    if (comment) lead.append(icon("comment"));
+    const body = el("div", undefined, "feed-body");
+    const what = comment ? "Note" : statusVerb(event.changes.status.from, event.changes.status.to);
+    body.append(itemLink(item), el("span", `${what} · ${event.actor} · ${ago(event.at)}`, "feed-meta"));
+    if (comment) body.append(el("p", event.changes.comment.to.body, "quote"));
+    entry.append(lead, body);
+    feed.append(entry);
+  }
+  if (!entries.length) feed.append(empty("No activity yet. Status changes and notes will appear here."));
+  root.append(feed);
+}
+
+function empty(message) {
+  return el("p", message, "empty");
+}
+
+/* ---------- detail drawer ---------- */
+
+function block(title, ...nodes) {
+  const section = el("section", undefined, "block");
+  section.append(el("h3", title), ...nodes);
+  return section;
+}
+
+function renderDrawer() {
+  const drawer = $("#drawer");
+  const item = byId.get(state.selected);
+  document.body.classList.toggle("drawer-open", Boolean(item));
+  drawer.hidden = !item;
+  if (!item) {
+    drawer.replaceChildren();
+    delete drawer.dataset.id;
+    return;
+  }
+  const scrollTop = drawer.dataset.id === item.id ? drawer.scrollTop : 0;
+  drawer.dataset.id = item.id;
+
+  const top = el("div", undefined, "drawer-top");
+  const kind = el("span", undefined, `kind ${item.type}`);
+  kind.append(icon(item.type), TYPE[item.type]);
+  const close = button(undefined, "icon-button", () => select(null));
+  close.append(icon("close"));
+  close.setAttribute("aria-label", "Close details");
+  top.append(kind, el("span", item.id, "muted"), close);
+
+  const trail = el("nav", undefined, "trail");
+  trail.setAttribute("aria-label", "Where this fits");
+  ancestors(item).forEach((parent, index) => {
+    if (index) trail.append(el("span", "›", "sep"));
+    trail.append(itemLink(parent));
+  });
+
+  const picker = el("select", undefined, `status-select ${item.status}`);
+  picker.setAttribute("aria-label", "Status");
+  for (const [value, label] of Object.entries(STATUS)) picker.append(new Option(label, value));
+  picker.value = item.status;
+  picker.onchange = async () => {
+    const status = picker.value;
+    const actor = await who();
+    if (!actor) {
+      picker.value = item.status;
+      return;
+    }
+    act(() => api(itemPath(item.id), "PATCH", { status, actor, revision: byId.get(item.id).revision }));
+  };
+  const summary = el("div", undefined, "summary");
+  summary.append(picker);
+  if (item.children.length) {
+    summary.append(bar(percent(item)), el("span", `${item.progress.done} of ${item.progress.total} tasks done`, "muted"));
+  }
+
+  const sections = [
+    block("About", el("p", item.description || "No description yet.", item.description ? "about" : "about muted")),
+  ];
+  if (item.acceptance_criteria.length) {
+    const list = el("ul", undefined, "criteria");
+    for (const criterion of item.acceptance_criteria) {
+      const entry = el("li", undefined, item.status === "done" ? "met" : "");
+      const mark = el("span", undefined, "mark");
+      if (item.status === "done") mark.append(icon("check"));
+      entry.append(mark, el("span", criterion));
+      list.append(entry);
+    }
+    sections.push(block("Done when", list));
+  }
+  if (item.type !== "task") sections.push(breakdown(item));
+  const needs = [...item.dependencies, ...item.blocked_by.filter((id) => !item.dependencies.includes(id))];
+  if (needs.length) {
+    const list = el("div", undefined, "rows");
+    for (const id of needs) {
+      const need = byId.get(id);
+      const entry = button(undefined, "row", () => select(id));
+      entry.append(stateDot(need.status), el("span", need.title, "row-title"), pill(need.status));
+      list.append(entry);
+    }
+    sections.push(block("Depends on", list));
+  }
+  sections.push(activity(item));
+
+  const meta = el("p", `Added ${fmtDate(item.created_at)} · Updated ${ago(item.updated_at)}`, "muted meta");
+  const children = [top];
+  if (trail.childNodes.length) children.push(trail);
+  children.push(el("h2", item.title), summary);
+  if (state.error) children.push(el("p", state.error, "inline-error"));
+  drawer.replaceChildren(...children, ...sections, meta);
+  drawer.scrollTop = scrollTop;
+}
+
+function breakdown(item) {
+  const list = el("div", undefined, "rows");
+  for (const id of item.children) {
+    const child = byId.get(id);
+    const entry = button(undefined, "row", () => select(id));
+    entry.append(stateDot(child.status), el("span", child.title, "row-title"));
+    if (child.children.length) entry.append(el("span", `${percent(child)}%`, "pct"));
+    entry.append(pill(child.status));
+    list.append(entry);
+  }
+  if (!item.children.length) list.append(el("p", "Not broken down yet.", "muted"));
+  const add = button(`+ Add ${CHILD_TYPE[item.type]}`, "link", () => openCreate(CHILD_TYPE[item.type], item.id));
+  return block("Breakdown", list, add);
+}
+
+const FIELD_LABELS = { title: "title", description: "description", acceptance_criteria: "done-when list", dependencies: "dependencies" };
+
+function activity(item) {
+  const timeline = el("div", undefined, "timeline");
+  for (const event of [...item.history].reverse()) {
+    const entry = el("div", undefined, "event");
+    let label = "Added to the plan";
+    if (event.action === "commented") label = "Note";
+    else if (event.action === "updated") {
+      label = event.changes.status
+        ? statusVerb(event.changes.status.from, event.changes.status.to)
+        : `Updated ${Object.keys(event.changes).map((key) => FIELD_LABELS[key] || key).join(", ")}`;
+    }
+    entry.append(el("span", `${label} · ${event.actor} · ${ago(event.at)}`, "event-label"));
+    if (event.action === "commented") entry.append(el("p", event.changes.comment.to.body, "quote"));
+    timeline.append(entry);
+  }
+
+  const form = el("form", undefined, "note-form");
+  const area = el("textarea");
+  area.rows = 3;
+  area.required = true;
+  area.placeholder = "Add a note, decision or evidence";
+  area.value = drafts.get(item.id) || "";
+  area.oninput = () => drafts.set(item.id, area.value);
+  const submit = el("button", "Add note", "primary small");
+  submit.type = "submit";
+  form.append(area, submit);
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    const actor = await who();
+    if (!actor) return;
+    act(async () => {
+      await api(`${itemPath(item.id)}/comments`, "POST", { body: area.value, actor, revision: byId.get(item.id).revision });
+      drafts.delete(item.id);
+    });
+  };
+  return block("Activity", form, timeline);
+}
+
+// The store speaks in IDs; people think in titles.
+function humanize(message) {
+  return message.replace(/\b[A-Z]{3,4}-[1-9][0-9]*\b/g, (id) => (byId.has(id) ? `"${byId.get(id).title}"` : id));
+}
+
+// Runs a change, then reloads so the drawer always reflects what the store accepted.
+async function act(change) {
+  state.error = "";
+  try {
+    await change();
+  } catch (error) {
+    state.error = /^Stale revision/.test(error.message) ? "This item was just updated elsewhere and has been refreshed. Try again." : humanize(error.message);
+  }
+  await refresh(true).catch(report);
+}
+
+/* ---------- who you are ---------- */
+
+// A plain label kept in this browser; there is deliberately no validation or sign-in.
+let fallbackName = "";
+
+function currentName() {
+  try {
+    return (localStorage.getItem(NAME_KEY) || "").trim();
+  } catch (error) {
+    return fallbackName;
+  }
+}
+
+function saveName(name) {
+  fallbackName = name;
+  try {
+    localStorage.setItem(NAME_KEY, name);
+  } catch (error) {
+    // Storage is blocked: the name lasts until the page is closed.
+  }
+}
+
+function renderMe() {
+  const name = currentName();
+  $("#me-avatar").replaceChildren(name ? document.createTextNode([...name][0].toUpperCase()) : icon("user"));
+  $("#me-name").textContent = name || "Add your name";
+  $("#me-hint").textContent = name ? "Change name" : "Needed to edit";
+  $("#me").classList.toggle("unset", !name);
+  $("#me").setAttribute("aria-label", name ? `Acting as ${name}. Change name` : "Add your name");
+}
+
+// Resolves to the saved name, or "" if the dialog was dismissed.
+function askName() {
+  const dialog = $("#name-dialog");
+  dialog.returnValue = "";
+  $("#name-input").value = currentName();
+  dialog.showModal();
+  $("#name-input").select();
+  return new Promise((resolve) => {
+    dialog.addEventListener("close", () => resolve(dialog.returnValue ? currentName() : ""), { once: true });
+  });
+}
+
+const who = async () => currentName() || askName();
+
+$("#me").onclick = () => askName();
+$("#cancel-name").onclick = () => $("#name-dialog").close();
+$("#name-form").onsubmit = (event) => {
+  event.preventDefault();
+  const name = $("#name-input").value.trim();
+  if (!name) return;
+  saveName(name);
+  renderMe();
+  $("#name-dialog").close("saved");
+};
+
+/* ---------- create dialog ---------- */
+
+function fillParents(selected) {
   const type = $("#create-type").value;
   const parent = $("#create-parent");
   parent.replaceChildren();
   parent.disabled = type === "phase";
   parent.required = type !== "phase";
-  if (type === "phase") parent.append(element("option", "No parent"));
-  else {
-    const placeholder = element("option", "Choose a parent");
-    placeholder.value = "";
-    parent.append(placeholder);
-    for (const item of items.filter((entry) => entry.type === types[type])) {
-      const option = element("option", `${item.id}: ${item.title}`);
-      option.value = item.id;
-      parent.append(option);
-    }
+  if (type === "phase") {
+    parent.append(new Option("Top level", ""));
+    return;
   }
+  parent.append(new Option("Choose…", ""));
+  for (const item of items.filter((entry) => entry.type === PARENT_TYPE[type])) {
+    const above = byId.get(item.parent_id);
+    parent.append(new Option(above ? `${above.title} › ${item.title}` : item.title, item.id));
+  }
+  if (selected) parent.value = selected;
 }
 
-$("#search").oninput = renderTree;
-$("#filter").onchange = renderTree;
-$("#phase-filter").onchange = renderTree;
-$("#type-filter").onchange = renderTree;
-$("#sort-order").onchange = renderTree;
-$("#refresh").onclick = () => refresh(true).catch(report);
-for (const button of document.querySelectorAll("[data-view]")) {
-  button.onclick = () => showView(button.dataset.view);
-}
-window.addEventListener("popstate", () => {
-  if (location.hash) selectItem(decodeURIComponent(location.hash.slice(1)), false).catch(report);
-});
-for (const nav of document.querySelectorAll("[data-status]")) {
-  nav.onclick = () => {
-    $("#filter").value = nav.dataset.status;
-    renderTree();
-  };
-}
-for (const control of document.querySelectorAll("[data-mode]")) {
-  control.onclick = () => {
-    mode = control.dataset.mode;
-    renderTree();
-  };
-}
-$("#expand-all").onclick = () => { collapsed.clear(); renderTree(); };
-$("#collapse-all").onclick = () => {
-  collapsed = new Set(items.filter((item) => item.type !== "task").map((item) => item.id));
-  renderTree();
-};
-function openCreate() {
+function openCreate(type = "phase", parentId = "") {
   $("#create-error").textContent = "";
-  $("#create-id-hint").textContent = project
-    ? `An ID such as ${project.key}-${project.next_number} will be assigned automatically on creation.`
-    : "The project assigns an ID automatically when you create the item.";
-  parentOptions();
+  $("#create-type").value = type;
+  fillParents(parentId);
   $("#create-dialog").showModal();
+  $("#create-form").elements.title.focus();
 }
-$("#new-item").onclick = openCreate;
-$("#list-create").onclick = openCreate;
-$("#create-type").onchange = parentOptions;
+
+$("#create-type").onchange = () => fillParents();
+$("#new-item").onclick = () => openCreate();
 $("#cancel-create").onclick = () => $("#create-dialog").close();
 $("#create-form").onsubmit = async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
   const data = Object.fromEntries(new FormData(form));
   data.parent_id = data.type === "phase" ? null : data.parent_id;
-  data.dependencies = data.dependencies.split(",").map((id) => id.trim()).filter(Boolean);
   data.acceptance_criteria = data.acceptance_criteria.split("\n").map((line) => line.trim()).filter(Boolean);
   const submit = form.querySelector('[type="submit"]');
   submit.disabled = true;
   try {
-    const item = await api("/api/items", "POST", data);
+    data.actor = await who();
+    if (!data.actor) return;
+    const created = await api("/api/items", "POST", data);
     $("#create-dialog").close();
     form.reset();
-    // A new item must be visible even when it doesn't match the previous filters.
-    for (const selector of ["#search", "#filter", "#phase-filter", "#type-filter"]) $(selector).value = "";
-    await refresh();
-    await selectItem(item.id);
-    $("#error").hidden = true;
+    state.filter = "all";
+    state.query = "";
+    $("#search").value = "";
+    await refresh(true);
+    select(created.id);
   } catch (error) {
-    $("#create-error").textContent = error.message;
-  } finally { submit.disabled = false; }
+    $("#create-error").textContent = humanize(error.message);
+  } finally {
+    submit.disabled = false;
+  }
 };
 
+/* ---------- state, rendering and loading ---------- */
+
+function select(id) {
+  state.selected = id;
+  state.error = "";
+  if (id) {
+    for (const parent of ancestors(byId.get(id))) state.open.add(parent.id);
+    if (location.hash !== `#${encodeURIComponent(id)}`) history.pushState(null, "", `#${encodeURIComponent(id)}`);
+  } else if (location.hash) {
+    history.pushState(null, "", location.pathname + location.search);
+  }
+  renderAll();
+}
+
+function renderMain() {
+  const [title, subtitle] = VIEWS[state.view];
+  $("#page-title").textContent = title;
+  $("#page-sub").textContent = subtitle;
+  $("#plan-controls").hidden = state.view !== "plan";
+  $("#board-controls").hidden = state.view !== "board";
+  for (const node of document.querySelectorAll("[data-view]")) {
+    node.classList.toggle("active", node.dataset.view === state.view);
+    if (node.dataset.view === state.view) node.setAttribute("aria-current", "page");
+    else node.removeAttribute("aria-current");
+  }
+  for (const node of document.querySelectorAll("[data-filter]")) node.setAttribute("aria-pressed", String(node.dataset.filter === state.filter));
+  for (const node of document.querySelectorAll("[data-level]")) node.setAttribute("aria-pressed", String(node.dataset.level === state.level));
+  $("#expand-all").disabled = $("#collapse-all").disabled = state.filter !== "all" || Boolean(state.query);
+  if (!loaded) return;
+  const content = $("#content");
+  const root = el("div");
+  if (state.view === "plan") renderPlan(root);
+  else if (state.view === "board") renderBoard(root);
+  else renderActivity(root);
+  content.replaceChildren(...root.childNodes);
+
+  const leaves = items.filter((item) => !item.children.length);
+  const done = leaves.filter((item) => item.status === "done").length;
+  const overall = leaves.length ? Math.round((100 * done) / leaves.length) : 0;
+  $("#overall-pct").textContent = `${overall}%`;
+  $("#overall-bar").firstElementChild.style.width = `${overall}%`;
+  $("#overall-bar").classList.toggle("full", overall === 100);
+  $("#overall-text").textContent = leaves.length ? `${done} of ${leaves.length} tasks done` : "Nothing planned yet";
+}
+
+function renderAll() {
+  renderMain();
+  renderDrawer();
+}
+
+function initialOpen() {
+  const open = new Set(items.filter((item) => !item.parent_id).map((item) => item.id));
+  for (const item of items) {
+    if (item.status !== "in_progress" && item.status !== "blocked") continue;
+    open.add(item.id);
+    for (const parent of ancestors(item)) open.add(parent.id);
+  }
+  return open;
+}
+
+const hashId = () => decodeURIComponent(location.hash.slice(1));
+
+async function load(force) {
+  const [data, current] = await Promise.all([api("/api/items"), api("/api/project")]);
+  $("#error").hidden = true;
+  const raw = JSON.stringify([data, current]);
+  if (raw === snapshot && !force) return;
+  snapshot = raw;
+  project = current;
+  items = data.items;
+  byId = new Map(items.map((item) => [item.id, item]));
+  $("#project-key").textContent = project.key;
+  $("#demo-tag").hidden = $("#demo-banner").hidden = !project.is_demo;
+  if (!loaded) {
+    loaded = true;
+    state.open = initialOpen();
+    if (byId.has(hashId())) state.selected = hashId();
+    for (const parent of state.selected ? ancestors(byId.get(state.selected)) : []) state.open.add(parent.id);
+  }
+  if (state.selected && !byId.has(state.selected)) state.selected = null;
+  renderMain();
+  // Don't rebuild the drawer under someone who is typing in it.
+  if (force || !$("#drawer").contains(document.activeElement)) renderDrawer();
+}
+
+function refresh(force = false) {
+  queue = queue.catch(() => {}).then(() => load(force));
+  return queue;
+}
+
+/* ---------- wiring ---------- */
+
+$("#search").oninput = (event) => {
+  state.query = event.target.value.toLowerCase().trim();
+  renderMain();
+};
+for (const node of document.querySelectorAll("[data-view]")) {
+  node.onclick = () => {
+    state.view = node.dataset.view;
+    renderMain();
+  };
+}
+for (const node of document.querySelectorAll("[data-filter]")) {
+  node.onclick = () => {
+    state.filter = node.dataset.filter;
+    renderMain();
+  };
+}
+for (const node of document.querySelectorAll("[data-level]")) {
+  node.onclick = () => {
+    state.level = node.dataset.level;
+    renderMain();
+  };
+}
+$("#board-phase").onchange = (event) => {
+  state.phase = event.target.value;
+  renderMain();
+};
+$("#expand-all").onclick = () => {
+  state.open = new Set(items.filter((item) => item.children.length).map((item) => item.id));
+  renderMain();
+};
+$("#collapse-all").onclick = () => {
+  state.open = new Set();
+  renderMain();
+};
+window.addEventListener("popstate", () => {
+  state.selected = byId.has(hashId()) ? hashId() : null;
+  renderAll();
+});
+document.addEventListener("keydown", (event) => {
+  if (document.querySelector("dialog[open]")) return;
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName);
+  if (event.key === "Escape" && state.selected) select(null);
+  else if (event.key === "/" && !typing) {
+    event.preventDefault();
+    $("#search").focus();
+  }
+});
+
 refresh().catch(report);
-// Poll only the list, preserving unsaved detail forms and their revision checks.
+renderMain();
+renderMe();
+// Polling is quiet: nothing re-renders unless the plan actually changed.
 setInterval(() => refresh().catch(report), 5000);

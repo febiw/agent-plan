@@ -24,8 +24,8 @@ Generate the demo once; on subsequent runs use only the `serve` command.
 The generator refuses to overwrite an existing non-empty demo.
 
 Open <http://127.0.0.1:8765>. The generated `.demo-work` data demonstrates a large
-commerce-platform build with three delivery phases. Browse the hierarchy, filter
-ready work, add items, change statuses, read history, and leave comments.
+commerce-platform build with three delivery phases. Browse the plan and board,
+read recent activity, add items, change statuses, and leave notes.
 Ctrl-C stops the server. Another port:
 `python3 -m agent_plan --root .demo-work serve --port 8766`.
 
@@ -51,31 +51,38 @@ tool's directory; only the data lives in the target project.
 
 ## Work-item browser
 
-The interface offers an original, simplified Jira-inspired **issue browser**
-and **Kanban board**, sharing the same filters and work-item data. The browser
-has a blue header, project shortcuts, a compact result list and a wide detail
-pane. The list and details scroll independently on desktop; the layout stacks
-on small screens.
+The interface is a lightweight, human-readable view of a plan or of completed
+work. It is deliberately not an issue tracker: no IDs to type, no revisions, no
+raw history. Agents use the CLI/API for richer detail; people read and nudge the
+plan here. The sidebar has three views and an overall progress summary.
 
-- Switch between a collapsible **Hierarchy** and a flat **List**.
-- Filter by text, phase, type or status; sidebar shortcuts select common statuses.
-- Sort by creation, most recent update or title. Hierarchy filters keep ancestor
-  context visible and expand it automatically, even when parents don't match.
-- Select an item to read acceptance criteria, prerequisites, progress and dates.
-- Follow the linked ancestry above the issue title to any parent or ancestor.
-  Child items appear in the main column immediately above Activity, with linked
-  IDs/titles and status badges. Work-item links support opening in a new tab.
-- Update status or add a comment; **Comments / History** tabs show its activity.
+- **Plan** shows phases, epics, features and tasks as tinted nested cards with
+  status, progress and completion dates. Filter by All / Active / Up next /
+  Blocked / Done, or search; matches keep their ancestors visible for context.
+  Expand or collapse everything at once.
+- **Board** shows To do / In progress / Blocked / Done columns for epics,
+  features or tasks, optionally narrowed to one phase. Cards are read-only
+  summaries; open one to change it. Drag-and-drop is not implemented.
+- **Activity** is a feed of recent status changes and notes, grouped by day.
+- Select any item to open a side panel with its trail, status, about text,
+  "Done when" checklist, breakdown, prerequisites and timeline. Change its
+  status or add a note there; **+ Add** creates a child with its parent filled in.
+- **+ New** creates an item with a title, description and "Done when" outcomes.
+  Prerequisites are not entered in the UI; set them through the CLI or API.
+- Your name sits under the progress card. Click it to change it. It is a plain
+  label kept in this browser's local storage (no sign-in, no checks), and every
+  change or note you make is attributed to it, e.g. `tom`. Until a name is set,
+  the first edit asks for one, so a new user of the repo is prompted automatically.
+- **Up next** marks leaf work that is ready to start. **Waiting on** names the
+  unfinished prerequisites an item added itself (inherited ones are omitted).
 - **To do** is the display label for the stored `pending` status.
-- Switch to **Kanban board** for To do / In progress / Blocked / Done columns.
-  The board includes all work-item types by default; use Type to focus on tasks
-  or features. Open a card to update its status in the issue browser; moving
-  cards by drag-and-drop is not implemented. Existing dependency and completion
-  rules apply to all status updates.
+- Existing dependency and completion rules apply to every status change; a
+  rejected change explains why using item titles.
 
-Polling updates results without replacing an open detail form or its unsaved
-draft. Switching views also preserves the open draft. Refreshing/reselecting
-details intentionally discards unsaved detail input.
+The page polls every five seconds and re-renders only when the plan changes.
+It never replaces the open panel while you are typing, and unsent notes are kept
+per item. If an item was updated elsewhere first, the UI refreshes and asks you
+to try again.
 
 ## Large-system demo
 
@@ -141,8 +148,8 @@ without changing IDs. Callers must use the ID returned by creation, not supply
 or guess one. Project key, next number and demo setting live in the tracked
 `.work/project.json`. Reinitializing with a different key or demo setting is
 rejected. Legacy slug-only directories require migration, not reinitialization;
-fresh demo generation uses numbered IDs throughout. Store lists follow creation order;
-the browser also offers title/update sorting (not dependency ordering).
+fresh demo generation uses numbered IDs throughout. Store lists follow creation order,
+not dependency order.
 Schema version is `1`.
 
 ### Workflow and invariants
@@ -277,9 +284,8 @@ and current revision. `400` means invalid input/workflow, `404` unknown item or
 route, `409` stale revision, and `500` unreadable/corrupt storage.
 Reload and deliberately reconcile a stale edit rather than blindly retrying.
 
-The tree polls every five seconds. Detail forms keep their original revision
-and drafts; click **Refresh** or reselect an item to load externally added notes.
-Refreshing details discards unsaved detail input.
+The browser UI polls this API every five seconds and submits each change with the
+revision it last loaded.
 
 ## Source control
 

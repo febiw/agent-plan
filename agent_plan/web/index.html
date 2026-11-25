@@ -8,68 +8,89 @@
   <script src="/app.js" defer></script>
 </head>
 <body>
-  <header class="global-header">
-    <a class="brand" href="/" aria-label="Agent Plan home"><span class="brand-mark" aria-hidden="true">ap</span>Agent Plan</a>
-    <span class="global-context">Projects <span>/</span> Local workspace</span>
-    <button id="new-item">+ Create</button>
-    <div class="global-actions"><span class="local-label">GIT-BACKED WORK TRACKING</span><span class="avatar" title="Local user" aria-label="Local user">L</span></div>
-  </header>
-  <div class="app-shell">
-    <aside class="project-sidebar" aria-label="Project navigation">
-      <div class="project-identity"><span id="project-key" class="project-mark" aria-hidden="true">AP</span><div><strong>Agent Plan</strong><span id="project-kind">Software project</span></div></div>
-      <p class="nav-heading">PLANNING</p>
-      <nav>
-        <button class="nav-item active" data-status="" aria-current="page"><span class="nav-icon list-icon" aria-hidden="true"></span>All work items<span id="nav-items" class="nav-count"></span></button>
-        <button class="nav-item" data-status="ready"><span class="nav-dot ready" aria-hidden="true"></span>Ready to start</button>
-        <button class="nav-item" data-status="in_progress"><span class="nav-dot in_progress" aria-hidden="true"></span>In progress</button>
-        <button class="nav-item" data-status="blocked"><span class="nav-dot blocked" aria-hidden="true"></span>Blocked</button>
-        <button class="nav-item" data-status="done"><span class="nav-dot done" aria-hidden="true"></span>Completed</button>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="/" aria-label="Agent Plan home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10"/><rect x="7" y="8" width="10" height="4" rx="2"/><rect x="11" y="14" width="14" height="4" rx="2"/><rect x="7" y="20" width="18" height="4" rx="2"/></svg>
+        <span>Agent Plan</span>
+      </a>
+      <div class="project-chip"><span id="project-key"></span><span id="demo-tag" class="tag" hidden>Simulated</span></div>
+      <nav class="nav" aria-label="Views">
+        <button class="nav-item" data-view="plan"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M8 12h12M12 18h8"/></svg>Plan</button>
+        <button class="nav-item" data-view="board"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v12h-4z"/></svg>Board</button>
+        <button class="nav-item" data-view="activity"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Activity</button>
       </nav>
-      <div class="sidebar-note"><strong>Built for agents. Kept in Git.</strong><p>Phases, epics, features and tasks. One readable file per work item.</p><span class="file-label">.work/items/</span></div>
-    </aside>
-    <div class="project-content">
-      <div class="project-heading">
-        <p class="breadcrumb">Projects <span>/</span> Agent Plan</p>
-        <div class="heading-line"><h1 id="view-title">All work items</h1><span id="summary" aria-live="polite"></span></div>
-        <div class="view-switch" aria-label="Project view"><button data-view="browser" class="active" aria-pressed="true">Issue browser</button><button data-view="board" aria-pressed="false">Kanban board</button></div>
+      <div class="overall" aria-live="polite">
+        <span class="overall-label">Overall progress</span>
+        <strong id="overall-pct"></strong>
+        <span class="bar" id="overall-bar"><span class="fill"></span></span>
+        <span id="overall-text" class="muted"></span>
       </div>
-      <div id="demo-banner" class="demo-banner" role="note" hidden><strong>Demo project</strong> All work items, comments, statuses and completion evidence in this project are simulated examples, not the development backlog for Agent Plan.</div>
-      <div id="error" role="alert" hidden></div>
-      <section class="toolbar" aria-label="Filters">
-        <label class="search-label"><span class="sr-only">Search</span><input id="search" type="search" placeholder="Search work items"></label>
-        <label><span class="sr-only">Phase</span><select id="phase-filter"><option value="">All phases</option></select></label>
-        <label><span class="sr-only">Type</span><select id="type-filter"><option value="">All types</option><option value="phase">Phases</option><option value="epic">Epics</option><option value="feature">Features</option><option value="task">Tasks</option></select></label>
-        <label><span class="sr-only">Status</span><select id="filter"><option value="">All statuses</option><option value="pending">To do</option><option value="in_progress">In progress</option><option value="blocked">Blocked</option><option value="done">Done</option><option value="ready">Ready to start</option></select></label>
-        <button id="refresh" class="secondary">Refresh</button>
-      </section>
-      <section id="board-view" class="board-view" aria-label="Kanban board" hidden>
-        <p class="board-hint">Work items grouped by status. Open a card to view details or update its status.</p>
-        <div id="board" class="board"></div>
-      </section>
-      <main id="workspace" class="workspace">
-        <section class="work-panel" aria-label="Work items">
-          <div class="list-heading"><div class="list-modes" aria-label="Work item layout"><button data-mode="hierarchy" class="active" aria-pressed="true">Hierarchy</button><button data-mode="list" aria-pressed="false">List</button></div><label><span class="sr-only">Order by</span><select id="sort-order"><option value="created">Created first</option><option value="updated">Recently updated</option><option value="title">Title A-Z</option></select></label></div>
-          <div class="list-subheading"><span id="result-count"></span><div id="hierarchy-actions"><button id="expand-all" class="text-button">Expand</button><button id="collapse-all" class="text-button">Collapse</button></div></div>
-          <div id="tree"></div>
-          <button id="list-create" class="list-create">+ Create work item</button>
-        </section>
-        <aside id="detail" class="detail-panel" aria-label="Work item details"><div class="detail-empty"><h2>Select a work item</h2><p>Browse your plan, review its outcomes and move work forward.</p></div></aside>
+      <button id="me" class="me" type="button">
+        <span id="me-avatar" class="avatar" aria-hidden="true"></span>
+        <span class="me-text"><span id="me-name" class="me-name"></span><span id="me-hint" class="me-hint"></span></span>
+      </button>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <label class="search"><span class="sr-only">Search</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg><input id="search" type="search" placeholder="Search the plan" autocomplete="off"></label>
+        <button id="new-item" class="primary" type="button">+ New</button>
+      </header>
+      <div id="demo-banner" class="banner" role="note" hidden><strong>Demo plan.</strong> Everything here is simulated example data, not a real backlog.</div>
+      <div id="error" class="banner error" role="alert" hidden></div>
+
+      <main class="page">
+        <div class="page-head">
+          <div><h1 id="page-title"></h1><p id="page-sub" class="muted"></p></div>
+          <div id="plan-controls" class="controls">
+            <div class="chips" role="group" aria-label="Show">
+              <button class="chip" data-filter="all">All</button>
+              <button class="chip" data-filter="active">Active</button>
+              <button class="chip" data-filter="ready">Up next</button>
+              <button class="chip" data-filter="blocked">Blocked</button>
+              <button class="chip" data-filter="done">Done</button>
+            </div>
+            <button id="expand-all" class="link" type="button">Expand all</button>
+            <button id="collapse-all" class="link" type="button">Collapse all</button>
+          </div>
+          <div id="board-controls" class="controls" hidden>
+            <label class="select"><span class="sr-only">Phase</span><select id="board-phase"></select></label>
+            <div class="chips" role="group" aria-label="Level">
+              <button class="chip" data-level="epic">Epics</button>
+              <button class="chip" data-level="feature">Features</button>
+              <button class="chip" data-level="task">Tasks</button>
+            </div>
+          </div>
+        </div>
+        <div id="content"></div>
       </main>
     </div>
+
+    <aside id="drawer" class="drawer" role="dialog" aria-label="Work item details" hidden></aside>
   </div>
+
   <dialog id="create-dialog">
     <form id="create-form">
-      <h2>Create work item</h2><p class="hint">Small pieces of work. Clear outcomes.</p>
-      <label>Type<select name="type" id="create-type"><option>phase</option><option>epic</option><option>feature</option><option>task</option></select></label>
-      <p id="create-id-hint" class="hint">The project assigns an ID automatically when you create the item.</p>
-      <label>Title<input name="title" required></label>
-      <label>Parent<select name="parent_id" id="create-parent"></select></label>
-      <label>Description<textarea name="description" rows="3"></textarea></label>
-      <label>Acceptance criteria (one per line)<textarea name="acceptance_criteria" rows="3"></textarea></label>
-      <label>Dependencies (comma-separated IDs)<input name="dependencies"></label>
-      <label>Actor<input name="actor" value="human" required></label>
-      <div class="actions"><button type="button" id="cancel-create" class="secondary">Cancel</button><button type="submit">Create</button></div>
-      <p id="create-error" role="alert"></p>
+      <h2>New work item</h2>
+      <div class="field-row">
+        <label>Type<select name="type" id="create-type"><option value="phase">Phase</option><option value="epic">Epic</option><option value="feature">Feature</option><option value="task">Task</option></select></label>
+        <label>Belongs to<select name="parent_id" id="create-parent"></select></label>
+      </div>
+      <label>Title<input name="title" required autocomplete="off"></label>
+      <label>What is it?<textarea name="description" rows="3" placeholder="A sentence or two of context"></textarea></label>
+      <label>Done when <span class="muted">(one outcome per line)</span><textarea name="acceptance_criteria" rows="3"></textarea></label>
+      <p id="create-error" class="inline-error" role="alert"></p>
+      <div class="actions"><button type="button" id="cancel-create" class="ghost">Cancel</button><button type="submit" class="primary">Create</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="name-dialog">
+    <form id="name-form">
+      <h2>Your name</h2>
+      <p class="muted dialog-note">Shown on the notes and changes you make here. It is only kept in this browser.</p>
+      <label>Name<input id="name-input" required maxlength="40" autocomplete="off" placeholder="e.g. Tom"></label>
+      <div class="actions"><button type="button" id="cancel-name" class="ghost">Cancel</button><button type="submit" class="primary">Save</button></div>
     </form>
   </dialog>
 </body>
