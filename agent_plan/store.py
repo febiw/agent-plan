@@ -95,7 +95,7 @@ class Store:
         try:
             project = json.loads(self.project_path.read_text(encoding="utf-8"))
         except FileNotFoundError as exc:
-            raise StorageError("Project is not initialized; run init --key APP (3-4 uppercase letters)") from exc
+            raise StorageError("Project is not initialized; run 'agent-plan init' in your repository") from exc
         except (OSError, ValueError) as exc:
             raise StorageError(f"Invalid project file {self.project_path}: {exc}") from exc
         if not isinstance(project, dict) or set(project) != {"schema_version", "key", "next_number", "is_demo"}:

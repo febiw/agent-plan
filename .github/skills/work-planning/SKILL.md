@@ -32,6 +32,27 @@ comments or acceptance evidence as real work; `project` reports `is_demo`.
    `init --key APP`. The key is immutable. Only use `--demo` for simulated work.
    All commands emit JSON. Initialization never overwrites existing work items.
 
+## Never write sensitive data
+
+Every work item, including its comments and history, is committed to Git and
+visible to anyone with repository access. History is permanent: later edits
+do not remove earlier values. Never put sensitive data in any field (title,
+description, acceptance criteria, comments) or in `--actor`, including:
+
+- Secrets: passwords, API keys, tokens, private keys, connection strings or
+  credential-bearing URLs.
+- Personal or customer data: names, emails, addresses, account or payment details.
+- Internal-only details: private hostnames/IPs, security vulnerabilities
+  before they are fixed, or confidential business information.
+- Raw logs, stack traces, environment dumps or command output that may contain
+  any of the above.
+
+Summarize evidence instead, for example "integration tests pass against the
+staging database", and refer to secrets by name or location ("the
+`PAYMENTS_API_KEY` secret") rather than value. If sensitive data is written by
+mistake, stop and tell the user; removing it requires rewriting Git history
+and rotating any exposed credentials, which the tool cannot do.
+
 ## Decompose by outcome
 
 Build exactly this hierarchy:
@@ -149,5 +170,4 @@ with its allocation counter. Local creation is serialized; separate Git clones
 can still allocate conflicting numbers. Use one authoritative creator and sync
 before creating elsewhere. Never overwrite colliding IDs during a merge.
 Suggest a focused Git diff,
-but never stage/commit unless requested or authorized. Do not store secrets or
-sensitive runtime output in comments.
+but never stage/commit unless requested or authorized.

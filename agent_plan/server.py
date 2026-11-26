@@ -1,5 +1,7 @@
+import errno
 import json
 import sys
+import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -10,9 +12,11 @@ from .store import ConflictError, NotFoundError, StorageError, Store, Validation
 WEB = Path(__file__).parent / "web"
 STATIC = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"), "/style.css": ("style.css", "text/css")}
 MAX_BODY = 1024 * 1024
+DEFAULT_PORT = 8765
+PORT_ATTEMPTS = 20
 
 
-def make_server(store: Store, port=8765):
+def make_server(store: Store, port=DEFAULT_PORT):
     class Handler(BaseHTTPRequestHandler):
         def _send(self, status, payload, content_type="application/json"):
             body = json.dumps(payload, ensure_ascii=False).encode("utf-8") if content_type == "application/json" else payload
@@ -116,9 +120,29 @@ def make_server(store: Store, port=8765):
     return ThreadingHTTPServer(("127.0.0.1", port), Handler)
 
 
-def run(store, port):
-    server = make_server(store, port)
-    print(f"Agent Plan: http://127.0.0.1:{server.server_port} (data: {store.root})", flush=True)
+def _bind(store, port):
+    if port is not None:
+        return make_server(store, port)
+    for candidate in range(DEFAULT_PORT, DEFAULT_PORT + PORT_ATTEMPTS):
+        try:
+            return make_server(store, candidate)
+        except OSError as exc:
+            if exc.errno != errno.EADDRINUSE:
+                raise
+    raise OSError(f"No free port in {DEFAULT_PORT}-{DEFAULT_PORT + PORT_ATTEMPTS - 1}; pass --port")
+
+
+def run(store, port=None, open_browser=False):
+    if not store.project_path.exists():
+        raise ValidationError(f"No plan found at {store.root}; run 'agent-plan init' in your repository first")
+    store.project()
+    server = _bind(store, port)
+    url = f"http://127.0.0.1:{server.server_port}"
+    print(f"Agent Plan: {url} (data: {store.root})", flush=True)
+    print("Press Ctrl-C to stop.", flush=True)
+    if open_browser:
+        # The socket is already listening, so the browser's request waits for serve_forever.
+        webbrowser.open(url)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-plan"
+version = "0.1.0"
+description = "Git-backed phase / epic / feature / task planning for coding agents"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+agent-plan = "agent_plan.cli:main"
+
+[tool.setuptools]
+packages = ["agent_plan"]
+
+[tool.setuptools.package-data]
+agent_plan = ["web/*", "templates/*"]

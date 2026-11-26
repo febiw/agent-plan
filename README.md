@@ -1,53 +1,122 @@
 # Agent Plan
 
-A local, Git-backed planning PoC with **zero third-party dependencies**.
-Requires Python 3.9+ on macOS/Linux and a modern browser. No Django, pip install,
-Node, database server, cloud service, or LLM API key.
+A local, Git-backed planning PoC with **zero third-party runtime dependencies**.
+Requires Python 3.9+ on macOS/Linux and a modern browser. No Django, Node,
+database server, cloud service, or LLM API key.
+
+## Quick start for a new application
+
+### 0. Install Agent Plan (once per machine)
+
+```sh
+pipx install /path/to/agent-plan     # or: pipx install git+<this repo's URL>
+```
+
+[pipx](https://pipx.pypa.io/) puts the `agent-plan` command on your `PATH` in an
+isolated environment; run `pipx ensurepath` once if the command isn't found.
+Without pipx, `python3 -m pip install --user /path/to/agent-plan` also works if
+pip's user `bin` directory is on `PATH`. Installation downloads `setuptools`
+to build the package; Agent Plan itself has no runtime dependencies. After
+pulling a new version, run `pipx install --force /path/to/agent-plan`.
+
+### 1. Create your application's repository
+
+```sh
+mkdir my-shop && cd my-shop
+git init
+```
+
+An existing repository works too; run the following from its root.
+
+### 2. Run `agent-plan init`
+
+```sh
+agent-plan init              # or: agent-plan init --key SHOP
+```
+
+This sets up everything in the current directory:
+
+| File | Purpose |
+| --- | --- |
+| `.work/project.json` | The plan's project key and ID counter; items go in `.work/items/` |
+| `.github/skills/work-planning/SKILL.md` | The skill that teaches Copilot how to plan and track work with `agent-plan` |
+| `.github/copilot-instructions.md` | Tells Copilot to use the skill for planning and to keep sensitive data out of work items. Existing content is kept; Agent Plan's section is added between `<!-- agent-plan:start -->` and `<!-- agent-plan:end -->` markers |
+| `.gitignore` | Ignores Agent Plan's local lock and temp files (not the plan itself) |
+
+The **project key** prefixes every item ID (`SHOP-1`, `SHOP-2`, ...). It is derived
+from the directory name unless you pass `--key` with 3-4 uppercase letters, and
+it cannot be changed later. Re-running `agent-plan init` is safe: it never touches
+work items and refreshes the skill and instructions to the installed version.
+If you edit the generated skill, delete its "Managed by agent-plan init" line
+so future runs keep your copy.
+
+Commit these files:
+
+```sh
+git add .github .gitignore .work
+git commit -m "Set up Agent Plan"
+```
+
+### 3. Work with Copilot as normal
+
+Open the repository in VS Code. Copilot reads `.github/copilot-instructions.md`
+automatically and loads the skill when you ask about planning (ensure custom
+instructions and agent skills are enabled in your Copilot settings). For example:
+
+> Plan an MVP for a shop where customers can browse products and check out.
+> Don't implement anything yet.
+
+> Implement the next ready task.
+
+Copilot creates and updates work items with the `agent-plan` CLI, records
+verification evidence as comments and marks tasks done. Commit `.work/` changes
+alongside the code they describe. The instructions guide Copilot but don't
+enforce anything, so review its plan changes like any other diff.
+
+### 4. View the plan
+
+```sh
+agent-plan ui
+```
+
+This opens the plan in your browser and keeps running in that terminal; changes
+made by Copilot appear within five seconds. Press **Ctrl-C** to stop it. Use a
+separate terminal (or a VS Code terminal tab) so it doesn't block your other
+work. If port 8765 is in use, for example by another repository's UI, it uses
+the next free port and prints the URL. Options: `--port 9000`, `--no-browser`.
+The UI is only needed by people; Copilot uses the CLI.
+
+Run `agent-plan --help` for all commands.
+
+## Developing Agent Plan itself
+
+Inside this repository you can run the tool without installing it, using
+`python3 -m agent_plan` in place of `agent-plan`.
 
 **Demo data is generated locally, not committed.** The generator in
 `examples/create_demo.py` defines a simulated commerce-platform plan using the
 key **DEMO**. Its output lives in Git-ignored `.demo-work/` and displays a demo
 notice in both views. It is not evidence that the planned commerce system exists.
-The normal `.work/` directory remains available for Agent Plan's own real backlog,
-which can be committed just like another project's plan.
-
-## Run it
-
-From this directory:
 
 ```sh
 python3 -m examples.create_demo
-python3 -m agent_plan --root .demo-work serve
+python3 -m agent_plan --root .demo-work ui
 ```
 
-Generate the demo once; on subsequent runs use only the `serve` command.
-The generator refuses to overwrite an existing non-empty demo.
+Generate the demo once; on subsequent runs use only the `ui` command.
+The generator refuses to overwrite an existing non-empty demo. Browse the plan
+and board, read recent activity, add items, change statuses, and leave notes.
 
-Open <http://127.0.0.1:8765>. The generated `.demo-work` data demonstrates a large
-commerce-platform build with three delivery phases. Browse the plan and board,
-read recent activity, add items, change statuses, and leave notes.
-Ctrl-C stops the server. Another port:
-`python3 -m agent_plan --root .demo-work serve --port 8766`.
+This repository's own `.github/skills/work-planning/SKILL.md` is for developing
+the tool. The skill installed into applications is
+[`agent_plan/templates/SKILL.md`](agent_plan/templates/SKILL.md), and their
+Copilot instructions come from
+[`agent_plan/templates/copilot-instructions.md`](agent_plan/templates/copilot-instructions.md).
+Keep the workflow guidance in both skills consistent.
 
-To start a real backlog for **this tool**, independently of the demo:
-
-```sh
-python3 -m agent_plan init --key PLAN
-python3 -m agent_plan serve
-```
-
-These commands use `.work/`, not `.demo-work/`. Neither serving nor generating
-the demo creates real backlog items.
-
-Use a different project's data without changing the tool:
-
-```sh
-python3 -m agent_plan --root /path/to/project/.work init --key APP
-python3 -m agent_plan --root /path/to/project/.work serve
-```
-
-The `--root` option must precede the subcommand. Run these commands from this
-tool's directory; only the data lives in the target project.
+`--root` selects another plan directory and must precede the subcommand, e.g.
+`agent-plan --root /path/to/project/.work ui`. `init` sets up Copilot files in
+the directory containing `--root`; add `--data-only` to create only plan data.
 
 ## Work-item browser
 
@@ -106,12 +175,13 @@ To regenerate the same scenario in a **new, empty** directory:
 
 ```sh
 python3 -m examples.create_demo --root /tmp/commerce-demo
-python3 -m agent_plan --root /tmp/commerce-demo serve
+python3 -m agent_plan --root /tmp/commerce-demo ui
 ```
 
 The generator initializes a demo project (default key `DEMO`; override with
-`--key SHOP`). Normal `init --key APP` projects are **not** marked as demos;
-use `init --key DEMO --demo` to explicitly initialize another simulated plan.
+`--key SHOP`). Normal `init` projects are **not** marked as demos;
+use `init --key DEMO --demo` to explicitly initialize another simulated plan
+(this creates plan data only, without Copilot setup).
 
 The generator refuses any non-empty plan, prevalidates the complete scenario,
 and never deletes or resets existing work. Its writes are per item, so after a
@@ -122,7 +192,7 @@ process interruption use a new directory rather than overwriting partial data.
 ```text
 Agent + planning skill ---- CLI -------+
                                       |
-Browser dashboard -------- HTTP API --+-- shared Store -- .work/items/<id>.json
+Browser (agent-plan ui) -- HTTP API --+-- shared Store -- .work/items/<id>.json
                                                          |
                                                          Git
 ```
@@ -220,15 +290,14 @@ Example prompt for a skill-capable agent:
 The skill is instructions for an existing agent, **not an autonomous LLM
 service bundled with this tool**. There is no model dependency. Hosts supporting
 repository `.github/skills` can discover it; otherwise supply the skill as agent
-context. In another project, copy the skill and configure its commands to point
-to this tool and that project's work directory.
+context. `agent-plan init` installs it into other repositories.
 
 ## CLI workflow
 
 Every successful command emits JSON; errors go to stderr with nonzero exit.
 
 ```sh
-python3 -m agent_plan --root /tmp/my-plan init --key APP
+python3 -m agent_plan --root /tmp/my-plan init --key APP --data-only
 python3 -m agent_plan --root /tmp/my-plan create phase "MVP delivery" \
   --accept "A user can complete the core journey end-to-end"
 python3 -m agent_plan --root /tmp/my-plan create epic "Account access" --parent APP-1

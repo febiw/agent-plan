@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -23,7 +24,8 @@ class CLITests(unittest.TestCase):
                 self.assertFalse(result.stdout)
                 return result.stderr
 
-            command("init", "--key", "TEST")
+            command("init", "--key", "TEST", "--data-only")
+            self.assertFalse((Path(root).parent / ".github").exists())
             for kind, title, parent in (
                 ("phase", "MVP", None), ("epic", "Tracking", "TEST-1"),
                 ("feature", "Storage", "TEST-2"), ("task", "Writer", "TEST-3"),
@@ -48,6 +50,44 @@ class CLITests(unittest.TestCase):
             error = command("update", "TEST-5", "--clear-dependencies", "--depends-on", "TEST-4", succeeds=False)
             self.assertIn("Do not combine", error)
             self.assertEqual(command("validate")["items"], 5)
+
+    def test_init_sets_up_repository_idempotently_and_keeps_customizations(self):
+        with tempfile.TemporaryDirectory() as parent:
+            repo = Path(parent) / "my-shop-app"
+            repo.mkdir()
+            (repo / ".gitignore").write_text("node_modules/", encoding="utf-8")
+            instructions = repo / ".github" / "copilot-instructions.md"
+            instructions.parent.mkdir()
+            instructions.write_text("# Team rules\n", encoding="utf-8")
+
+            def init(*arguments):
+                result = subprocess.run(
+                    [sys.executable, "-m", "agent_plan", *arguments, "init"],
+                    cwd=repo, capture_output=True, text=True, check=False,
+                    env={**os.environ, "PYTHONPATH": str(PROJECT)},
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return json.loads(result.stdout)
+
+            first = init()
+            self.assertEqual(first["project"]["key"], "MSA")
+            self.assertEqual(first["files"][".github/copilot-instructions.md"], "appended")
+            text = instructions.read_text(encoding="utf-8")
+            self.assertTrue(text.startswith("# Team rules\n\n<!-- agent-plan:start -->"))
+            self.assertIn("work-planning", text)
+            self.assertEqual((repo / ".gitignore").read_text(encoding="utf-8").splitlines()[0], "node_modules/")
+            self.assertIn(".work/.lock", (repo / ".gitignore").read_text(encoding="utf-8"))
+            skill = repo / ".github" / "skills" / "work-planning" / "SKILL.md"
+            self.assertIn("agent-plan list", skill.read_text(encoding="utf-8"))
+
+            second = init()
+            self.assertEqual(second["project"]["key"], "MSA")
+            self.assertEqual(set(second["files"].values()), {"unchanged"})
+            self.assertEqual(instructions.read_text(encoding="utf-8"), text)
+
+            skill.write_text("# Our own skill\n", encoding="utf-8")
+            self.assertEqual(init()["files"][".github/skills/work-planning/SKILL.md"], "kept (locally customized)")
+            self.assertEqual(skill.read_text(encoding="utf-8"), "# Our own skill\n")
 
 
 if __name__ == "__main__":

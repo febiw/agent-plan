@@ -6,7 +6,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from agent_plan.server import make_server
+from agent_plan.server import DEFAULT_PORT, _bind, make_server
 from agent_plan.store import Store
 
 
@@ -93,6 +93,18 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(status, 404)
         status, _, _ = self.request("/../store.py")
         self.assertEqual(status, 404)
+
+    def test_default_port_falls_back_when_occupied(self):
+        try:
+            occupied = make_server(self.store, DEFAULT_PORT)
+        except OSError:
+            self.skipTest("default port already in use")
+        try:
+            fallback = _bind(self.store, None)
+            self.assertGreater(fallback.server_port, DEFAULT_PORT)
+            fallback.server_close()
+        finally:
+            occupied.server_close()
 
     def test_corrupt_project_metadata_is_reported_as_storage_failure(self):
         self.store.project_path.write_text("{broken", encoding="utf-8")
