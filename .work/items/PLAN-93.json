@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-93",
+  "type": "task",
+  "parent_id": "PLAN-91",
+  "title": "Add all-or-nothing plan import",
+  "description": "Validate a JSON plan completely before writing any item, with IDs assigned by the store.",
+  "acceptance_criteria": [
+    "An invalid plan writes nothing",
+    "A valid import creates the hierarchy and dependencies in one operation"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.659893+00:00",
+  "updated_at": "2026-11-26T16:44:26.659893+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.659893+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "An invalid plan writes nothing",
+            "A valid import creates the hierarchy and dependencies in one operation"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Validate a JSON plan completely before writing any item, with IDs assigned by the store."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-93"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-91"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Add all-or-nothing plan import"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

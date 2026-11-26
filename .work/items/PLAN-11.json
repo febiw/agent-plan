@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-11",
+  "type": "task",
+  "parent_id": "PLAN-9",
+  "title": "Implement dependency graph with inherited prerequisites and cycle detection",
+  "description": "Readiness, blocked_by and cycle checks including parent-inherited prerequisites and parent completion edges.",
+  "acceptance_criteria": [
+    "Only explicitly done prerequisites unblock work",
+    "Cycles, including inherited ones, are rejected before writing"
+  ],
+  "dependencies": [
+    "PLAN-10"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.642028+00:00",
+  "updated_at": "2026-11-26T16:44:27.227553+00:00",
+  "comments": [
+    {
+      "id": "d80d53da-e8e2-403b-81bc-935ce3a1a8cc",
+      "at": "2026-11-26T16:44:27.206078+00:00",
+      "actor": "builder",
+      "body": "test_dependency_readiness_status_and_completion and test_inherited_dependencies_and_phase_cycles pass."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.642028+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Only explicitly done prerequisites unblock work",
+            "Cycles, including inherited ones, are rejected before writing"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-10"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Readiness, blocked_by and cycle checks including parent-inherited prerequisites and parent completion edges."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-11"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-9"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Implement dependency graph with inherited prerequisites and cycle detection"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:27.186467+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:27.206078+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "d80d53da-e8e2-403b-81bc-935ce3a1a8cc",
+            "at": "2026-11-26T16:44:27.206078+00:00",
+            "actor": "builder",
+            "body": "test_dependency_readiness_status_and_completion and test_inherited_dependencies_and_phase_cycles pass."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:27.227553+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

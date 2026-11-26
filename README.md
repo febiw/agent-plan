@@ -93,19 +93,17 @@ Run `agent-plan --help` for all commands.
 Inside this repository you can run the tool without installing it, using
 `python3 -m agent_plan` in place of `agent-plan`.
 
-**Demo data is generated locally, not committed.** The generator in
-`examples/create_demo.py` defines a simulated commerce-platform plan using the
-key **DEMO**. Its output lives in Git-ignored `.demo-work/` and displays a demo
-notice in both views. It is not evidence that the planned commerce system exists.
+**This repository tracks its own development with Agent Plan.** The committed
+[`.work/`](.work) directory (project key **PLAN**) is the real backlog for this
+tool: what has been built, with evidence, and what is planned next, including
+security and accessibility work. Browse it with:
 
 ```sh
-python3 -m examples.create_demo
-python3 -m agent_plan --root .demo-work ui
+python3 -m agent_plan ui
 ```
 
-Generate the demo once; on subsequent runs use only the `ui` command.
-The generator refuses to overwrite an existing non-empty demo. Browse the plan
-and board, read recent activity, add items, change statuses, and leave notes.
+Ask your agent to pick up the next ready task with the work-planning skill, and
+commit `.work/` changes alongside the code they describe.
 
 This repository's own `.github/skills/work-planning/SKILL.md` is for developing
 the tool. The skill installed into applications is
@@ -153,40 +151,6 @@ It never replaces the open panel while you are typing, and unsent notes are kept
 per item. If an item was updated elsewhere first, the UI refreshes and asks you
 to try again.
 
-## Large-system demo
-
-The generator creates **120 items: 3 phases, 9 epics, 27 features and 81 tasks**.
-
-- **MVP:** customer/platform foundation, product discovery, shopping and ordering.
-  Foundation is complete; product browsing is active and cart implementation is ready;
-  inventory is blocked on a warehouse decision, which also gates checkout.
-- **Beta:** merchant administration, fulfillment and operational reliability.
-  These items inherit the unfinished MVP phase prerequisite.
-- **Launch:** live payments, growth capabilities and production readiness.
-  These remain pending behind the beta release.
-
-Each feature has contract, implementation and verification tasks, including real
-dependency links across epics. Open `DEMO-35` to see a blocker comment
-and status history, `DEMO-15` for completion history, `DEMO-41` for
-cross-feature blockers, or `DEMO-1` for an overall progress rollup.
-All demo progress/evidence is **simulated**, not a claim that a commerce app exists.
-
-To regenerate the same scenario in a **new, empty** directory:
-
-```sh
-python3 -m examples.create_demo --root /tmp/commerce-demo
-python3 -m agent_plan --root /tmp/commerce-demo ui
-```
-
-The generator initializes a demo project (default key `DEMO`; override with
-`--key SHOP`). Normal `init` projects are **not** marked as demos;
-use `init --key DEMO --demo` to explicitly initialize another simulated plan
-(this creates plan data only, without Copilot setup).
-
-The generator refuses any non-empty plan, prevalidates the complete scenario,
-and never deletes or resets existing work. Its writes are per item, so after a
-process interruption use a new directory rather than overwriting partial data.
-
 ## Architecture
 
 ```text
@@ -218,7 +182,7 @@ without changing IDs. Callers must use the ID returned by creation, not supply
 or guess one. Project key, next number and demo setting live in the tracked
 `.work/project.json`. Reinitializing with a different key or demo setting is
 rejected. Legacy slug-only directories require migration, not reinitialization;
-fresh demo generation uses numbered IDs throughout. Store lists follow creation order,
+Store lists follow creation order,
 not dependency order.
 Schema version is `1`.
 
@@ -343,12 +307,12 @@ application/json`. `actor` defaults to `agent`; use meaningful agent/human names
 
 ```sh
 curl http://127.0.0.1:8765/api/items
-curl -X POST http://127.0.0.1:8765/api/items/DEMO-1/comments \
+curl -X POST http://127.0.0.1:8765/api/items/PLAN-1/comments \
   -H 'Content-Type: application/json' \
   -d '{"body":"Milestone reviewed.","actor":"human","revision":1}'
 ```
 
-For the comment example, replace `DEMO-1` and `revision` with an actual item's ID
+For the comment example, replace `PLAN-1` and `revision` with an actual item's ID
 and current revision. `400` means invalid input/workflow, `404` unknown item or
 route, `409` stale revision, and `500` unreadable/corrupt storage.
 Reload and deliberately reconcile a stale edit rather than blindly retrying.
@@ -358,10 +322,8 @@ revision it last loaded.
 
 ## Source control
 
-For this tool repository, commit the demo **generator**, not its output:
-`.demo-work/` is ignored. Keep `.work/` for the tool's real development backlog;
-it is deliberately **not** ignored. There is no need to check in 120 demo files
-because `python3 -m examples.create_demo` recreates the scenario.
+This repository's own backlog in `.work/` is deliberately **not** ignored; it is
+committed like any application's plan.
 
 Commit `.work/project.json` **and** `.work/items/*.json` alongside the code that realizes the work.
 The lock and temporary files are gitignored.
@@ -392,10 +354,8 @@ text storage eliminates all conflicts.
 
 ```sh
 python3 -m unittest discover -s tests -v
-python3 -m agent_plan --root .demo-work validate
+python3 -m agent_plan validate     # this repository's own backlog
 ```
-
-For a real initialized backlog, use `python3 -m agent_plan validate` instead.
 
 Tests cover invalid hierarchy/input, dependency cycles, inherited blockers,
 closure/reopening rules, history, comments, persistence, concurrent writers,

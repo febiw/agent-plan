@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-48",
+  "type": "task",
+  "parent_id": "PLAN-46",
+  "title": "Remove the simulated demo generator, its test and the ignored .demo-work directory",
+  "description": "Delete examples/create_demo.py and tests/test_demo.py; update the README and skill.",
+  "acceptance_criteria": [
+    "No reference to the generator remains in code or docs",
+    "The test suite passes without it"
+  ],
+  "dependencies": [
+    "PLAN-47"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:26.049174+00:00",
+  "updated_at": "2026-11-26T16:44:28.450461+00:00",
+  "comments": [
+    {
+      "id": "7018cfe6-5e5a-4b8e-8280-7e35194204b3",
+      "at": "2026-11-26T16:44:28.430460+00:00",
+      "actor": "builder",
+      "body": "Removed; 15 tests pass and README and skill describe .work as the real backlog."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.049174+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "No reference to the generator remains in code or docs",
+            "The test suite passes without it"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-47"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Delete examples/create_demo.py and tests/test_demo.py; update the README and skill."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-48"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-46"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Remove the simulated demo generator, its test and the ignored .demo-work directory"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:28.411612+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:28.430460+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "7018cfe6-5e5a-4b8e-8280-7e35194204b3",
+            "at": "2026-11-26T16:44:28.430460+00:00",
+            "actor": "builder",
+            "body": "Removed; 15 tests pass and README and skill describe .work as the real backlog."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:28.450461+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

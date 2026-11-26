@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-73",
+  "type": "feature",
+  "parent_id": "PLAN-65",
+  "title": "Understandable and robust with assistive technology",
+  "description": "Correct names, roles and announcements.",
+  "acceptance_criteria": [
+    "Screen readers announce meaningful structure and changes"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.386223+00:00",
+  "updated_at": "2026-11-26T16:44:26.386223+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.386223+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Screen readers announce meaningful structure and changes"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Correct names, roles and announcements."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-73"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-65"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Understandable and robust with assistive technology"
+        },
+        "type": {
+          "from": null,
+          "to": "feature"
+        }
+      }
+    }
+  ]
+}

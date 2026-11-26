@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-86",
+  "type": "phase",
+  "parent_id": null,
+  "title": "Team-ready workflow",
+  "description": "Several people and agents can plan in parallel, across branches and operating systems, without losing or colliding work.",
+  "acceptance_criteria": [
+    "Parallel branches do not silently collide on item IDs",
+    "Agents can claim and import work reliably",
+    "The tool installs and runs on common developer platforms"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.564921+00:00",
+  "updated_at": "2026-11-26T16:44:26.564921+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.564921+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Parallel branches do not silently collide on item IDs",
+            "Agents can claim and import work reliably",
+            "The tool installs and runs on common developer platforms"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Several people and agents can plan in parallel, across branches and operating systems, without losing or colliding work."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-86"
+        },
+        "parent_id": {
+          "from": null,
+          "to": null
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Team-ready workflow"
+        },
+        "type": {
+          "from": null,
+          "to": "phase"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-49",
+  "type": "phase",
+  "parent_id": null,
+  "title": "Secure and accessible beta",
+  "description": "Agent Plan is safe to run on a shared developer machine and usable with keyboard and assistive technology before wider rollout.",
+  "acceptance_criteria": [
+    "Security review findings in the local server and store are fixed or consciously accepted",
+    "The UI meets WCAG 2.2 AA, verified automatically and manually",
+    "Continuous integration runs tests, plan validation and accessibility checks"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.062898+00:00",
+  "updated_at": "2026-11-26T16:44:26.062898+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.062898+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Security review findings in the local server and store are fixed or consciously accepted",
+            "The UI meets WCAG 2.2 AA, verified automatically and manually",
+            "Continuous integration runs tests, plan validation and accessibility checks"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Agent Plan is safe to run on a shared developer machine and usable with keyboard and assistive technology before wider rollout."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-49"
+        },
+        "parent_id": {
+          "from": null,
+          "to": null
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Secure and accessible beta"
+        },
+        "type": {
+          "from": null,
+          "to": "phase"
+        }
+      }
+    }
+  ]
+}

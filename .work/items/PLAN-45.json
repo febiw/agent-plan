@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-45",
+  "type": "epic",
+  "parent_id": "PLAN-33",
+  "title": "Track Agent Plan's own work with Agent Plan",
+  "description": "Use the tool to plan and record its own development.",
+  "acceptance_criteria": [
+    "This repository's history and next steps are visible in its committed plan"
+  ],
+  "dependencies": [],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:26.016469+00:00",
+  "updated_at": "2026-11-26T16:44:28.565100+00:00",
+  "comments": [
+    {
+      "id": "4bf2e02b-14d7-4815-a063-0eccdd9b9ed5",
+      "at": "2026-11-26T16:44:28.545538+00:00",
+      "actor": "builder",
+      "body": "The tool now plans itself in a committed .work directory, so its progress is reviewable in Git like any application's."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.016469+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "This repository's history and next steps are visible in its committed plan"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Use the tool to plan and record its own development."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-45"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-33"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Track Agent Plan's own work with Agent Plan"
+        },
+        "type": {
+          "from": null,
+          "to": "epic"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:28.526280+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:28.545538+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "4bf2e02b-14d7-4815-a063-0eccdd9b9ed5",
+            "at": "2026-11-26T16:44:28.545538+00:00",
+            "actor": "builder",
+            "body": "The tool now plans itself in a committed .work directory, so its progress is reviewable in Git like any application's."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:28.565100+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

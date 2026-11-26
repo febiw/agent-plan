@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-79",
+  "type": "task",
+  "parent_id": "PLAN-78",
+  "title": "Add a GitHub Actions workflow running unit tests and agent-plan validate",
+  "description": "Run python3 -m unittest and python3 -m agent_plan validate on supported Python versions.",
+  "acceptance_criteria": [
+    "The workflow fails on a failing test or an invalid plan"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.469392+00:00",
+  "updated_at": "2026-11-26T16:44:26.469392+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.469392+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "The workflow fails on a failing test or an invalid plan"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Run python3 -m unittest and python3 -m agent_plan validate on supported Python versions."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-79"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-78"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Add a GitHub Actions workflow running unit tests and agent-plan validate"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-44",
+  "type": "task",
+  "parent_id": "PLAN-43",
+  "title": "Rewrite the README around the new workflow",
+  "description": "Quick start, file table, key derivation, commit guidance, UI usage and developer notes.",
+  "acceptance_criteria": [
+    "Each step shows the exact command to run"
+  ],
+  "dependencies": [
+    "PLAN-42"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:26.005768+00:00",
+  "updated_at": "2026-11-26T16:44:28.336991+00:00",
+  "comments": [
+    {
+      "id": "c04eb6b0-ea8e-4425-bec8-57e42d12e600",
+      "at": "2026-11-26T16:44:28.317910+00:00",
+      "actor": "builder",
+      "body": "Delivered in the commit 88e5b70."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.005768+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Each step shows the exact command to run"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-42"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Quick start, file table, key derivation, commit guidance, UI usage and developer notes."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-44"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-43"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Rewrite the README around the new workflow"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:28.299795+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:28.317910+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "c04eb6b0-ea8e-4425-bec8-57e42d12e600",
+            "at": "2026-11-26T16:44:28.317910+00:00",
+            "actor": "builder",
+            "body": "Delivered in the commit 88e5b70."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:28.336991+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

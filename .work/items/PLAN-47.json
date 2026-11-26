@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-47",
+  "type": "task",
+  "parent_id": "PLAN-46",
+  "title": "Record completed work and outstanding improvements in .work",
+  "description": "Phases for the proof of concept, adoption, a secure and accessible beta, and a team-ready workflow.",
+  "acceptance_criteria": [
+    "agent-plan validate passes",
+    "Completed items cite what was delivered; pending items have testable criteria"
+  ],
+  "dependencies": [
+    "PLAN-44"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:26.037305+00:00",
+  "updated_at": "2026-11-26T16:44:28.393005+00:00",
+  "comments": [
+    {
+      "id": "f00e45fc-0fe1-4d99-b5b7-6c19cde9729c",
+      "at": "2026-11-26T16:44:28.373870+00:00",
+      "actor": "builder",
+      "body": "This plan. Completed items cite their commits; outstanding security, accessibility and workflow work is listed under the later phases."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.037305+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "agent-plan validate passes",
+            "Completed items cite what was delivered; pending items have testable criteria"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-44"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Phases for the proof of concept, adoption, a secure and accessible beta, and a team-ready workflow."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-47"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-46"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Record completed work and outstanding improvements in .work"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:28.355740+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:28.373870+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "f00e45fc-0fe1-4d99-b5b7-6c19cde9729c",
+            "at": "2026-11-26T16:44:28.373870+00:00",
+            "actor": "builder",
+            "body": "This plan. Completed items cite their commits; outstanding security, accessibility and workflow work is listed under the later phases."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:28.393005+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

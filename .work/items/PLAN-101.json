@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-101",
+  "type": "feature",
+  "parent_id": "PLAN-100",
+  "title": "Installation and compatibility",
+  "description": "Versioning and cross-platform support.",
+  "acceptance_criteria": [
+    "Users can tell which version is installed and run it on Windows"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.787647+00:00",
+  "updated_at": "2026-11-26T16:44:26.787647+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.787647+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Users can tell which version is installed and run it on Windows"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Versioning and cross-platform support."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-101"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-100"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Installation and compatibility"
+        },
+        "type": {
+          "from": null,
+          "to": "feature"
+        }
+      }
+    }
+  ]
+}

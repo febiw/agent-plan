@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-84",
+  "type": "task",
+  "parent_id": "PLAN-82",
+  "title": "Run and record a keyboard-only and screen-reader test pass",
+  "description": "Walk the main journeys with VoiceOver and keyboard only after the accessibility fixes.",
+  "acceptance_criteria": [
+    "Results and remaining issues are recorded in a comment",
+    "Each failure becomes a task"
+  ],
+  "dependencies": [
+    "PLAN-71",
+    "PLAN-72",
+    "PLAN-74",
+    "PLAN-75",
+    "PLAN-69"
+  ],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.537091+00:00",
+  "updated_at": "2026-11-26T16:44:26.537091+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.537091+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Results and remaining issues are recorded in a comment",
+            "Each failure becomes a task"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-71",
+            "PLAN-72",
+            "PLAN-74",
+            "PLAN-75",
+            "PLAN-69"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Walk the main journeys with VoiceOver and keyboard only after the accessibility fixes."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-84"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-82"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Run and record a keyboard-only and screen-reader test pass"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

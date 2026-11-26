@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-71",
+  "type": "task",
+  "parent_id": "PLAN-70",
+  "title": "Manage focus for the details drawer and dialogs",
+  "description": "app.js closes the drawer on Escape but does not move focus into it or return it afterwards.",
+  "acceptance_criteria": [
+    "Opening the drawer moves focus into it",
+    "Escape and Close return focus to the invoking item",
+    "Modal dialogs keep Tab focus inside"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.360845+00:00",
+  "updated_at": "2026-11-26T16:44:26.360845+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.360845+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Opening the drawer moves focus into it",
+            "Escape and Close return focus to the invoking item",
+            "Modal dialogs keep Tab focus inside"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "app.js closes the drawer on Escape but does not move focus into it or return it afterwards."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-71"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-70"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Manage focus for the details drawer and dialogs"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

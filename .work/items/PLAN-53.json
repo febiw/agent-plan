@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-53",
+  "type": "task",
+  "parent_id": "PLAN-51",
+  "title": "Require a per-run token for API requests",
+  "description": "Generate a token when ui/serve starts and require it on every /api route.",
+  "acceptance_criteria": [
+    "Requests without the token get 401",
+    "agent-plan ui opens a URL that works without manual steps",
+    "The token is never written to disk or work items"
+  ],
+  "dependencies": [
+    "PLAN-52"
+  ],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.120075+00:00",
+  "updated_at": "2026-11-26T16:44:26.120075+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.120075+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Requests without the token get 401",
+            "agent-plan ui opens a URL that works without manual steps",
+            "The token is never written to disk or work items"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-52"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Generate a token when ui/serve starts and require it on every /api route."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-53"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-51"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Require a per-run token for API requests"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

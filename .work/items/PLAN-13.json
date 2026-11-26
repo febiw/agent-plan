@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-13",
+  "type": "feature",
+  "parent_id": "PLAN-2",
+  "title": "History, comments and revision conflict detection",
+  "description": "Append-only audit events and comments with optimistic revision checks.",
+  "acceptance_criteria": [
+    "Every change records actor, time and old/new values",
+    "A stale revision is rejected instead of overwriting"
+  ],
+  "dependencies": [],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.662124+00:00",
+  "updated_at": "2026-11-26T16:44:29.377538+00:00",
+  "comments": [
+    {
+      "id": "5892ff9b-5515-475c-9e13-9f95bad97f01",
+      "at": "2026-11-26T16:44:29.357289+00:00",
+      "actor": "builder",
+      "body": "All child tasks are complete with recorded evidence; acceptance criteria met: Every change records actor, time and old/new values; A stale revision is rejected instead of overwriting."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.662124+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Every change records actor, time and old/new values",
+            "A stale revision is rejected instead of overwriting"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Append-only audit events and comments with optimistic revision checks."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-13"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-2"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "History, comments and revision conflict detection"
+        },
+        "type": {
+          "from": null,
+          "to": "feature"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:29.336782+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:29.357289+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "5892ff9b-5515-475c-9e13-9f95bad97f01",
+            "at": "2026-11-26T16:44:29.357289+00:00",
+            "actor": "builder",
+            "body": "All child tasks are complete with recorded evidence; acceptance criteria met: Every change records actor, time and old/new values; A stale revision is rejected instead of overwriting."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:29.377538+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

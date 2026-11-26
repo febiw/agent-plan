@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-35",
+  "type": "feature",
+  "parent_id": "PLAN-34",
+  "title": "Installable agent-plan command",
+  "description": "The tool installs as a console script.",
+  "acceptance_criteria": [
+    "pip/pipx installation provides agent-plan with its web files and templates"
+  ],
+  "dependencies": [],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.892288+00:00",
+  "updated_at": "2026-11-26T16:44:28.792348+00:00",
+  "comments": [
+    {
+      "id": "9ab1bdaf-c33b-4480-b1fd-3bf2ec46741b",
+      "at": "2026-11-26T16:44:28.774204+00:00",
+      "actor": "builder",
+      "body": "All child tasks are complete with recorded evidence; acceptance criteria met: pip/pipx installation provides agent-plan with its web files and templates."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.892288+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "pip/pipx installation provides agent-plan with its web files and templates"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "The tool installs as a console script."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-35"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-34"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Installable agent-plan command"
+        },
+        "type": {
+          "from": null,
+          "to": "feature"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:28.754939+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:28.774204+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "9ab1bdaf-c33b-4480-b1fd-3bf2ec46741b",
+            "at": "2026-11-26T16:44:28.774204+00:00",
+            "actor": "builder",
+            "body": "All child tasks are complete with recorded evidence; acceptance criteria met: pip/pipx installation provides agent-plan with its web files and templates."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:28.792348+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

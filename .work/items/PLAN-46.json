@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-46",
+  "type": "feature",
+  "parent_id": "PLAN-45",
+  "title": "Real project backlog in .work",
+  "description": "Replace the simulated commerce demo with this project's genuine history and roadmap.",
+  "acceptance_criteria": [
+    "The simulated demo generator and its documentation are gone",
+    "The committed .work plan validates"
+  ],
+  "dependencies": [],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:26.026637+00:00",
+  "updated_at": "2026-11-26T16:44:28.507144+00:00",
+  "comments": [
+    {
+      "id": "a8f25fd0-aa08-4727-807b-4b1841b66cad",
+      "at": "2026-11-26T16:44:28.489086+00:00",
+      "actor": "builder",
+      "body": "All child tasks are complete with recorded evidence; acceptance criteria met: The simulated demo generator and its documentation are gone; The committed .work plan validates."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.026637+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "The simulated demo generator and its documentation are gone",
+            "The committed .work plan validates"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Replace the simulated commerce demo with this project's genuine history and roadmap."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-46"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-45"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Real project backlog in .work"
+        },
+        "type": {
+          "from": null,
+          "to": "feature"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:28.469562+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:28.489086+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "a8f25fd0-aa08-4727-807b-4b1841b66cad",
+            "at": "2026-11-26T16:44:28.489086+00:00",
+            "actor": "builder",
+            "body": "All child tasks are complete with recorded evidence; acceptance criteria met: The simulated demo generator and its documentation are gone; The committed .work plan validates."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:28.507144+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

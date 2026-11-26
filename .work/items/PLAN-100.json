@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-100",
+  "type": "epic",
+  "parent_id": "PLAN-86",
+  "title": "Platform support and scale",
+  "description": "Make the tool installable and responsive in more environments.",
+  "acceptance_criteria": [
+    "It runs on Windows and large plans stay responsive"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.766652+00:00",
+  "updated_at": "2026-11-26T16:44:26.766652+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.766652+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "It runs on Windows and large plans stay responsive"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Make the tool installable and responsive in more environments."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-100"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-86"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Platform support and scale"
+        },
+        "type": {
+          "from": null,
+          "to": "epic"
+        }
+      }
+    }
+  ]
+}

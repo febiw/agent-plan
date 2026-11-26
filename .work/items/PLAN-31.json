@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-31",
+  "type": "task",
+  "parent_id": "PLAN-30",
+  "title": "Add status changes, notes, item creation and stale-edit handling",
+  "description": "Detail drawer controls and + New / + Add, with human-readable errors from the API.",
+  "acceptance_criteria": [
+    "A stale edit refreshes the view and asks the user to try again",
+    "Rejected status changes explain the reason using item titles"
+  ],
+  "dependencies": [
+    "PLAN-29"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.844373+00:00",
+  "updated_at": "2026-11-26T16:44:27.928836+00:00",
+  "comments": [
+    {
+      "id": "55499eae-99a4-4252-bc52-94a0e8018f0d",
+      "at": "2026-11-26T16:44:27.909908+00:00",
+      "actor": "builder",
+      "body": "Delivered in commit ab2066b."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.844373+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "A stale edit refreshes the view and asks the user to try again",
+            "Rejected status changes explain the reason using item titles"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-29"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Detail drawer controls and + New / + Add, with human-readable errors from the API."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-31"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-30"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Add status changes, notes, item creation and stale-edit handling"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:27.891567+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:27.909908+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "55499eae-99a4-4252-bc52-94a0e8018f0d",
+            "at": "2026-11-26T16:44:27.909908+00:00",
+            "actor": "builder",
+            "body": "Delivered in commit ab2066b."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:27.928836+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

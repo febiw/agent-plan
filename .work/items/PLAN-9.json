@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-9",
+  "type": "feature",
+  "parent_id": "PLAN-2",
+  "title": "Hierarchy, dependency and status rules",
+  "description": "Rules that keep phases, epics, features, tasks and prerequisites consistent.",
+  "acceptance_criteria": [
+    "Hierarchy and dependency errors are rejected before writing",
+    "Starting, completing and reopening items follows explicit rules"
+  ],
+  "dependencies": [],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.625280+00:00",
+  "updated_at": "2026-11-26T16:44:29.437178+00:00",
+  "comments": [
+    {
+      "id": "e71c333f-38a4-4324-9547-c6a595a0263f",
+      "at": "2026-11-26T16:44:29.417189+00:00",
+      "actor": "builder",
+      "body": "All child tasks are complete with recorded evidence; acceptance criteria met: Hierarchy and dependency errors are rejected before writing; Starting, completing and reopening items follows explicit rules."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.625280+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Hierarchy and dependency errors are rejected before writing",
+            "Starting, completing and reopening items follows explicit rules"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Rules that keep phases, epics, features, tasks and prerequisites consistent."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-9"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-2"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Hierarchy, dependency and status rules"
+        },
+        "type": {
+          "from": null,
+          "to": "feature"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:29.397485+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:29.417189+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "e71c333f-38a4-4324-9547-c6a595a0263f",
+            "at": "2026-11-26T16:44:29.417189+00:00",
+            "actor": "builder",
+            "body": "All child tasks are complete with recorded evidence; acceptance criteria met: Hierarchy and dependency errors are rejected before writing; Starting, completing and reopening items follows explicit rules."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:29.437178+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

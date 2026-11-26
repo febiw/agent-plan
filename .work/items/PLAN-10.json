@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-10",
+  "type": "task",
+  "parent_id": "PLAN-9",
+  "title": "Enforce phase/epic/feature/task hierarchy and input validation",
+  "description": "Required parent per level, text limits, duplicate and unknown-reference checks.",
+  "acceptance_criteria": [
+    "An item cannot have the wrong parent type",
+    "Invalid input leaves the files on disk unchanged"
+  ],
+  "dependencies": [
+    "PLAN-4"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.632197+00:00",
+  "updated_at": "2026-11-26T16:44:27.166480+00:00",
+  "comments": [
+    {
+      "id": "aba9844d-b710-4f40-80b0-1978e5975ea0",
+      "at": "2026-11-26T16:44:27.146957+00:00",
+      "actor": "builder",
+      "body": "Delivered in the initial commit 1bcced4. test_hierarchy_and_invalid_inputs_leave_disk_unchanged passes."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.632197+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "An item cannot have the wrong parent type",
+            "Invalid input leaves the files on disk unchanged"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-4"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Required parent per level, text limits, duplicate and unknown-reference checks."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-10"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-9"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Enforce phase/epic/feature/task hierarchy and input validation"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:27.127918+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:27.146957+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "aba9844d-b710-4f40-80b0-1978e5975ea0",
+            "at": "2026-11-26T16:44:27.146957+00:00",
+            "actor": "builder",
+            "body": "Delivered in the initial commit 1bcced4. test_hierarchy_and_invalid_inputs_leave_disk_unchanged passes."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:27.166480+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

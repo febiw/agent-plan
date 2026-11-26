@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-90",
+  "type": "task",
+  "parent_id": "PLAN-88",
+  "title": "Add agent-plan doctor to detect counter and ID collisions after merges",
+  "description": "Report next_number lower than existing items, duplicate references and dangling dependencies, with remediation steps.",
+  "acceptance_criteria": [
+    "Doctor finds a deliberately colliding merge in a test fixture",
+    "It never rewrites items without confirmation"
+  ],
+  "dependencies": [
+    "PLAN-89"
+  ],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.618813+00:00",
+  "updated_at": "2026-11-26T16:44:26.618813+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.618813+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Doctor finds a deliberately colliding merge in a test fixture",
+            "It never rewrites items without confirmation"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-89"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Report next_number lower than existing items, duplicate references and dangling dependencies, with remediation steps."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-90"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-88"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Add agent-plan doctor to detect counter and ID collisions after merges"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

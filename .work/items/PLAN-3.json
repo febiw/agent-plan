@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-3",
+  "type": "feature",
+  "parent_id": "PLAN-2",
+  "title": "Per-item JSON storage safe for concurrent writers",
+  "description": "One formatted JSON file per item, written atomically under a store-wide lock.",
+  "acceptance_criteria": [
+    "Item files are replaced atomically and only the changed item is rewritten",
+    "Corrupt or unreadable files produce explicit errors"
+  ],
+  "dependencies": [],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.580933+00:00",
+  "updated_at": "2026-11-26T16:44:29.556813+00:00",
+  "comments": [
+    {
+      "id": "fb968a0e-4a6f-4b3e-8b89-27dd5508ee18",
+      "at": "2026-11-26T16:44:29.537510+00:00",
+      "actor": "builder",
+      "body": "All child tasks are complete with recorded evidence; acceptance criteria met: Item files are replaced atomically and only the changed item is rewritten; Corrupt or unreadable files produce explicit errors."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.580933+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Item files are replaced atomically and only the changed item is rewritten",
+            "Corrupt or unreadable files produce explicit errors"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "One formatted JSON file per item, written atomically under a store-wide lock."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-3"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-2"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Per-item JSON storage safe for concurrent writers"
+        },
+        "type": {
+          "from": null,
+          "to": "feature"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:29.518297+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:29.537510+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "fb968a0e-4a6f-4b3e-8b89-27dd5508ee18",
+            "at": "2026-11-26T16:44:29.537510+00:00",
+            "actor": "builder",
+            "body": "All child tasks are complete with recorded evidence; acceptance criteria met: Item files are replaced atomically and only the changed item is rewritten; Corrupt or unreadable files produce explicit errors."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:29.556813+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

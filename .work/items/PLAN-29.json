@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-29",
+  "type": "task",
+  "parent_id": "PLAN-27",
+  "title": "Rebuild as a lightweight UI with nested cards, board and activity feed",
+  "description": "Plan cards with filters and search, status board, day-grouped activity, detail drawer, five-second polling that does not disturb typing.",
+  "acceptance_criteria": [
+    "Filters, search, expand/collapse, board and activity views work",
+    "Polling re-renders only when the plan changed"
+  ],
+  "dependencies": [
+    "PLAN-28"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.823406+00:00",
+  "updated_at": "2026-11-26T16:44:27.873993+00:00",
+  "comments": [
+    {
+      "id": "b7c8fdbb-3845-4fc6-bb02-343eec087649",
+      "at": "2026-11-26T16:44:27.855920+00:00",
+      "actor": "builder",
+      "body": "Delivered in commit ab2066b."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.823406+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Filters, search, expand/collapse, board and activity views work",
+            "Polling re-renders only when the plan changed"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-28"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Plan cards with filters and search, status board, day-grouped activity, detail drawer, five-second polling that does not disturb typing."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-29"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-27"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Rebuild as a lightweight UI with nested cards, board and activity feed"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:27.838452+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:27.855920+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "b7c8fdbb-3845-4fc6-bb02-343eec087649",
+            "at": "2026-11-26T16:44:27.855920+00:00",
+            "actor": "builder",
+            "body": "Delivered in commit ab2066b."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:27.873993+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

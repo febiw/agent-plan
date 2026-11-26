@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-20",
+  "type": "task",
+  "parent_id": "PLAN-19",
+  "title": "Implement REST routes for project, items and comments",
+  "description": "GET /api/project, GET/POST /api/items, GET/PATCH /api/items/<id>, POST /api/items/<id>/comments.",
+  "acceptance_criteria": [
+    "Creation returns 201 with the assigned ID",
+    "Edits require the revision the caller read; stale edits get 409"
+  ],
+  "dependencies": [
+    "PLAN-14"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.725977+00:00",
+  "updated_at": "2026-11-26T16:44:27.516980+00:00",
+  "comments": [
+    {
+      "id": "a809c72b-58ca-45c3-ad9d-b2d0b167ee29",
+      "at": "2026-11-26T16:44:27.496671+00:00",
+      "actor": "builder",
+      "body": "Delivered in the initial commit 1bcced4."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.725977+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Creation returns 201 with the assigned ID",
+            "Edits require the revision the caller read; stale edits get 409"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-14"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "GET /api/project, GET/POST /api/items, GET/PATCH /api/items/<id>, POST /api/items/<id>/comments."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-20"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-19"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Implement REST routes for project, items and comments"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:27.477333+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:27.496671+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "a809c72b-58ca-45c3-ad9d-b2d0b167ee29",
+            "at": "2026-11-26T16:44:27.496671+00:00",
+            "actor": "builder",
+            "body": "Delivered in the initial commit 1bcced4."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:27.516980+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

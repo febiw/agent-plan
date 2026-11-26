@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-27",
+  "type": "feature",
+  "parent_id": "PLAN-26",
+  "title": "Plan, Board and Activity views",
+  "description": "Read-focused views over the plan with progress rollups.",
+  "acceptance_criteria": [
+    "Plan, Board and Activity views show status, progress and recent changes"
+  ],
+  "dependencies": [],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.800461+00:00",
+  "updated_at": "2026-11-26T16:44:29.028819+00:00",
+  "comments": [
+    {
+      "id": "bbb4c35a-e304-46cc-894b-a002887f3f81",
+      "at": "2026-11-26T16:44:29.010897+00:00",
+      "actor": "builder",
+      "body": "All child tasks are complete with recorded evidence; acceptance criteria met: Plan, Board and Activity views show status, progress and recent changes."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.800461+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Plan, Board and Activity views show status, progress and recent changes"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Read-focused views over the plan with progress rollups."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-27"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-26"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Plan, Board and Activity views"
+        },
+        "type": {
+          "from": null,
+          "to": "feature"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:28.992081+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:29.010897+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "bbb4c35a-e304-46cc-894b-a002887f3f81",
+            "at": "2026-11-26T16:44:29.010897+00:00",
+            "actor": "builder",
+            "body": "All child tasks are complete with recorded evidence; acceptance criteria met: Plan, Board and Activity views show status, progress and recent changes."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:29.028819+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

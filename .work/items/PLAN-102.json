@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-102",
+  "type": "task",
+  "parent_id": "PLAN-101",
+  "title": "Add --version and warn when a repository's installed skill is older than the CLI",
+  "description": "init currently refreshes managed files silently when re-run.",
+  "acceptance_criteria": [
+    "agent-plan --version prints the version",
+    "Commands hint to re-run init when the repository's managed files are outdated"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.805294+00:00",
+  "updated_at": "2026-11-26T16:44:26.805294+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.805294+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "agent-plan --version prints the version",
+            "Commands hint to re-run init when the repository's managed files are outdated"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "init currently refreshes managed files silently when re-run."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-102"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-101"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Add --version and warn when a repository's installed skill is older than the CLI"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

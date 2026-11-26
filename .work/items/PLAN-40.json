@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-40",
+  "type": "task",
+  "parent_id": "PLAN-37",
+  "title": "Derive the project key and add .gitignore entries",
+  "description": "Key from the directory name unless --key is given; lock and temp files ignored without ignoring the plan.",
+  "acceptance_criteria": [
+    "my-shop-app derives MSA",
+    "Existing .gitignore content is preserved"
+  ],
+  "dependencies": [
+    "PLAN-39"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.955902+00:00",
+  "updated_at": "2026-11-26T16:44:28.219355+00:00",
+  "comments": [
+    {
+      "id": "00add6e9-23d9-4e6f-a29c-0dc070b755a4",
+      "at": "2026-11-26T16:44:28.199309+00:00",
+      "actor": "builder",
+      "body": "Delivered in the commit 88e5b70. Covered by the same init test."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.955902+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "my-shop-app derives MSA",
+            "Existing .gitignore content is preserved"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-39"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Key from the directory name unless --key is given; lock and temp files ignored without ignoring the plan."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-40"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-37"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Derive the project key and add .gitignore entries"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:28.179622+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:28.199309+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "00add6e9-23d9-4e6f-a29c-0dc070b755a4",
+            "at": "2026-11-26T16:44:28.199309+00:00",
+            "actor": "builder",
+            "body": "Delivered in the commit 88e5b70. Covered by the same init test."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:28.219355+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

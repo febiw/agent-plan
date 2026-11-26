@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-68",
+  "type": "task",
+  "parent_id": "PLAN-66",
+  "title": "Convey status with text or icons as well as colour",
+  "description": "Check status chips, board columns, progress indicators and the nav for colour-only meaning.",
+  "acceptance_criteria": [
+    "Every status cue has a text or icon equivalent",
+    "The UI remains understandable in greyscale"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.318597+00:00",
+  "updated_at": "2026-11-26T16:44:26.318597+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.318597+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Every status cue has a text or icon equivalent",
+            "The UI remains understandable in greyscale"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Check status chips, board columns, progress indicators and the nav for colour-only meaning."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-68"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-66"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Convey status with text or icons as well as colour"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-8",
+  "type": "task",
+  "parent_id": "PLAN-6",
+  "title": "Test allocation, gaps and project-file corruption",
+  "description": "Store tests for sequential allocation, failed-write gaps and corrupt metadata.",
+  "acceptance_criteria": [
+    "A failed write leaves a gap instead of reusing a number",
+    "A stale or corrupt project.json is reported, not repaired silently"
+  ],
+  "dependencies": [
+    "PLAN-7"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.617279+00:00",
+  "updated_at": "2026-11-26T16:44:27.108765+00:00",
+  "comments": [
+    {
+      "id": "32399c24-b6e7-4d90-9a01-5d5b304975b4",
+      "at": "2026-11-26T16:44:27.089098+00:00",
+      "actor": "builder",
+      "body": "test_initialization_and_sequential_persistent_allocation and test_project_metadata_corruption_and_legacy_items_are_not_overwritten pass."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.617279+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "A failed write leaves a gap instead of reusing a number",
+            "A stale or corrupt project.json is reported, not repaired silently"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-7"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Store tests for sequential allocation, failed-write gaps and corrupt metadata."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-8"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-6"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Test allocation, gaps and project-file corruption"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:27.070527+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:27.089098+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "32399c24-b6e7-4d90-9a01-5d5b304975b4",
+            "at": "2026-11-26T16:44:27.089098+00:00",
+            "actor": "builder",
+            "body": "test_initialization_and_sequential_persistent_allocation and test_project_metadata_corruption_and_legacy_items_are_not_overwritten pass."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:27.108765+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

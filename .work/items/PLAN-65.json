@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-65",
+  "type": "epic",
+  "parent_id": "PLAN-49",
+  "title": "Accessibility (WCAG 2.2 AA)",
+  "description": "Make the UI usable without a mouse or sight and in different display settings.",
+  "acceptance_criteria": [
+    "A keyboard-only and a screen-reader user can complete the main journeys",
+    "Colour, contrast and motion settings are respected"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.276522+00:00",
+  "updated_at": "2026-11-26T16:44:26.276522+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.276522+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "A keyboard-only and a screen-reader user can complete the main journeys",
+            "Colour, contrast and motion settings are respected"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Make the UI usable without a mouse or sight and in different display settings."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-65"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-49"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Accessibility (WCAG 2.2 AA)"
+        },
+        "type": {
+          "from": null,
+          "to": "epic"
+        }
+      }
+    }
+  ]
+}

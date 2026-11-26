@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-106",
+  "type": "task",
+  "parent_id": "PLAN-104",
+  "title": "Investigate a rebuildable SQLite index for large plans",
+  "description": "Keep the JSON files canonical; evaluate an ignored index for queries.",
+  "acceptance_criteria": [
+    "A recorded decision includes a 1,000-item benchmark of current load times"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.871347+00:00",
+  "updated_at": "2026-11-26T16:44:26.871347+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.871347+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "A recorded decision includes a 1,000-item benchmark of current load times"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Keep the JSON files canonical; evaluate an ignored index for queries."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-106"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-104"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Investigate a rebuildable SQLite index for large plans"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

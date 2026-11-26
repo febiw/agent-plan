@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-36",
+  "type": "task",
+  "parent_id": "PLAN-35",
+  "title": "Package with pyproject.toml and a console script",
+  "description": "setuptools build with package data for web/ and templates/.",
+  "acceptance_criteria": [
+    "A fresh virtual environment install provides the agent-plan command",
+    "The UI and templates work from the installed package"
+  ],
+  "dependencies": [],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.903999+00:00",
+  "updated_at": "2026-11-26T16:44:28.042084+00:00",
+  "comments": [
+    {
+      "id": "6b6195f0-2f31-4d07-b401-824b15c5f6bc",
+      "at": "2026-11-26T16:44:28.023203+00:00",
+      "actor": "builder",
+      "body": "Delivered in the commit 88e5b70. Verified manually by installing into a new virtual environment, running init and serving the UI; there is no automated packaging test yet."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.903999+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "A fresh virtual environment install provides the agent-plan command",
+            "The UI and templates work from the installed package"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "setuptools build with package data for web/ and templates/."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-36"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-35"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Package with pyproject.toml and a console script"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:28.004251+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:28.023203+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "6b6195f0-2f31-4d07-b401-824b15c5f6bc",
+            "at": "2026-11-26T16:44:28.023203+00:00",
+            "actor": "builder",
+            "body": "Delivered in the commit 88e5b70. Verified manually by installing into a new virtual environment, running init and serving the UI; there is no automated packaging test yet."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:28.042084+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

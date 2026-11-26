@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-19",
+  "type": "feature",
+  "parent_id": "PLAN-15",
+  "title": "Local HTTP API with loopback protections",
+  "description": "A small JSON API over the same store, intended for a trusted local machine only.",
+  "acceptance_criteria": [
+    "Routes mirror the CLI operations",
+    "Requests from non-local hosts or origins are refused"
+  ],
+  "dependencies": [],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.715813+00:00",
+  "updated_at": "2026-11-26T16:44:29.200066+00:00",
+  "comments": [
+    {
+      "id": "72f32445-78ef-4561-96c8-1d339ee09901",
+      "at": "2026-11-26T16:44:29.180204+00:00",
+      "actor": "builder",
+      "body": "All child tasks are complete with recorded evidence; acceptance criteria met: Routes mirror the CLI operations; Requests from non-local hosts or origins are refused."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.715813+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Routes mirror the CLI operations",
+            "Requests from non-local hosts or origins are refused"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "A small JSON API over the same store, intended for a trusted local machine only."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-19"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-15"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Local HTTP API with loopback protections"
+        },
+        "type": {
+          "from": null,
+          "to": "feature"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:29.160580+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:29.180204+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "72f32445-78ef-4561-96c8-1d339ee09901",
+            "at": "2026-11-26T16:44:29.180204+00:00",
+            "actor": "builder",
+            "body": "All child tasks are complete with recorded evidence; acceptance criteria met: Routes mirror the CLI operations; Requests from non-local hosts or origins are refused."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:29.200066+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

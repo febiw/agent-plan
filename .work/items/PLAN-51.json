@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-51",
+  "type": "feature",
+  "parent_id": "PLAN-50",
+  "title": "Protect the local server from unauthorised local access",
+  "description": "Today any local process can read and change the plan and claim any actor.",
+  "acceptance_criteria": [
+    "Requests without a valid per-run credential are refused",
+    "Server behaviour under slow or abusive clients is bounded"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.087938+00:00",
+  "updated_at": "2026-11-26T16:44:26.087938+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.087938+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Requests without a valid per-run credential are refused",
+            "Server behaviour under slow or abusive clients is bounded"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Today any local process can read and change the plan and claim any actor."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-51"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-50"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Protect the local server from unauthorised local access"
+        },
+        "type": {
+          "from": null,
+          "to": "feature"
+        }
+      }
+    }
+  ]
+}

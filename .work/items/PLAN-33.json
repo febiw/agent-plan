@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-33",
+  "type": "phase",
+  "parent_id": null,
+  "title": "Easy adoption by application repositories",
+  "description": "A developer installs Agent Plan once and any new application repository is ready for Copilot with one command.",
+  "acceptance_criteria": [
+    "agent-plan init in a new repository creates the plan, the Copilot skill and instructions without touching the tool's checkout",
+    "agent-plan ui shows the plan in a browser",
+    "This repository's own backlog is tracked in .work"
+  ],
+  "dependencies": [],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.868043+00:00",
+  "updated_at": "2026-11-26T16:44:28.912297+00:00",
+  "comments": [
+    {
+      "id": "9b800bea-a435-4d1c-bcab-ff24ae26b668",
+      "at": "2026-11-26T16:44:28.892583+00:00",
+      "actor": "builder",
+      "body": "Developers can adopt Agent Plan with install, init and ui, and this repository's own backlog is real and committed. Verified manually in a fresh virtual environment; automated packaging checks are planned."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.868043+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "agent-plan init in a new repository creates the plan, the Copilot skill and instructions without touching the tool's checkout",
+            "agent-plan ui shows the plan in a browser",
+            "This repository's own backlog is tracked in .work"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "A developer installs Agent Plan once and any new application repository is ready for Copilot with one command."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-33"
+        },
+        "parent_id": {
+          "from": null,
+          "to": null
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Easy adoption by application repositories"
+        },
+        "type": {
+          "from": null,
+          "to": "phase"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:28.871757+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:28.892583+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "9b800bea-a435-4d1c-bcab-ff24ae26b668",
+            "at": "2026-11-26T16:44:28.892583+00:00",
+            "actor": "builder",
+            "body": "Developers can adopt Agent Plan with install, init and ui, and this repository's own backlog is real and committed. Verified manually in a fresh virtual environment; automated packaging checks are planned."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:28.912297+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

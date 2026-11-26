@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-30",
+  "type": "feature",
+  "parent_id": "PLAN-26",
+  "title": "Editing from the browser",
+  "description": "Status changes, notes and item creation with conflict handling.",
+  "acceptance_criteria": [
+    "Edits use the revision last loaded and refresh when stale",
+    "Every edit is attributed to a local author name"
+  ],
+  "dependencies": [],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.833849+00:00",
+  "updated_at": "2026-11-26T16:44:28.971483+00:00",
+  "comments": [
+    {
+      "id": "ae4b06ed-69fe-497d-9e37-b7b17f55e792",
+      "at": "2026-11-26T16:44:28.952981+00:00",
+      "actor": "builder",
+      "body": "All child tasks are complete with recorded evidence; acceptance criteria met: Edits use the revision last loaded and refresh when stale; Every edit is attributed to a local author name."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.833849+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Edits use the revision last loaded and refresh when stale",
+            "Every edit is attributed to a local author name"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Status changes, notes and item creation with conflict handling."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-30"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-26"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Editing from the browser"
+        },
+        "type": {
+          "from": null,
+          "to": "feature"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:28.932325+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:28.952981+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "ae4b06ed-69fe-497d-9e37-b7b17f55e792",
+            "at": "2026-11-26T16:44:28.952981+00:00",
+            "actor": "builder",
+            "body": "All child tasks are complete with recorded evidence; acceptance criteria met: Edits use the revision last loaded and refresh when stale; Every edit is attributed to a local author name."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:28.971483+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

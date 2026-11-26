@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-69",
+  "type": "task",
+  "parent_id": "PLAN-66",
+  "title": "Support dark mode, forced colors and prefers-reduced-motion",
+  "description": "style.css currently declares color-scheme: light only and has no motion preferences.",
+  "acceptance_criteria": [
+    "prefers-color-scheme: dark and forced-colors render legibly",
+    "Transitions are disabled under prefers-reduced-motion"
+  ],
+  "dependencies": [
+    "PLAN-67"
+  ],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.332408+00:00",
+  "updated_at": "2026-11-26T16:44:26.332408+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.332408+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "prefers-color-scheme: dark and forced-colors render legibly",
+            "Transitions are disabled under prefers-reduced-motion"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-67"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "style.css currently declares color-scheme: light only and has no motion preferences."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-69"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-66"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Support dark mode, forced colors and prefers-reduced-motion"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

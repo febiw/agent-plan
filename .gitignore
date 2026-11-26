@@ -1,6 +1,5 @@
 __pycache__/
 *.py[cod]
-/.demo-work/
 .work/.lock
 .work/.*.tmp
 .work/items/.*.tmp

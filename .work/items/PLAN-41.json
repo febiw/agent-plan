@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-41",
+  "type": "feature",
+  "parent_id": "PLAN-34",
+  "title": "agent-plan ui opens the plan",
+  "description": "A command that opens the browser and keeps serving until Ctrl-C.",
+  "acceptance_criteria": [
+    "The plan opens in the default browser",
+    "A busy port does not block a second repository"
+  ],
+  "dependencies": [],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.966904+00:00",
+  "updated_at": "2026-11-26T16:44:28.679101+00:00",
+  "comments": [
+    {
+      "id": "ebd51ecf-3749-4a4a-b8f7-61425929422c",
+      "at": "2026-11-26T16:44:28.660034+00:00",
+      "actor": "builder",
+      "body": "All child tasks are complete with recorded evidence; acceptance criteria met: The plan opens in the default browser; A busy port does not block a second repository."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.966904+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "The plan opens in the default browser",
+            "A busy port does not block a second repository"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "A command that opens the browser and keeps serving until Ctrl-C."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-41"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-34"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "agent-plan ui opens the plan"
+        },
+        "type": {
+          "from": null,
+          "to": "feature"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:28.640557+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:28.660034+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "ebd51ecf-3749-4a4a-b8f7-61425929422c",
+            "at": "2026-11-26T16:44:28.660034+00:00",
+            "actor": "builder",
+            "body": "All child tasks are complete with recorded evidence; acceptance criteria met: The plan opens in the default browser; A busy port does not block a second repository."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:28.679101+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

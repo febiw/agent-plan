@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-95",
+  "type": "task",
+  "parent_id": "PLAN-91",
+  "title": "Keep the repository skill and the installed template from drifting",
+  "description": "Two copies of the workflow guidance exist: .github/skills/work-planning/SKILL.md and agent_plan/templates/SKILL.md.",
+  "acceptance_criteria": [
+    "A test or generation step fails when their shared guidance differs"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.690573+00:00",
+  "updated_at": "2026-11-26T16:44:26.690573+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.690573+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "A test or generation step fails when their shared guidance differs"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Two copies of the workflow guidance exist: .github/skills/work-planning/SKILL.md and agent_plan/templates/SKILL.md."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-95"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-91"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Keep the repository skill and the installed template from drifting"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

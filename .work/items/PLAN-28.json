@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-28",
+  "type": "task",
+  "parent_id": "PLAN-27",
+  "title": "Build the first dashboard over the API",
+  "description": "Static HTML/CSS/JS served by the local server; no build step.",
+  "acceptance_criteria": [
+    "The dashboard loads plan data from /api/items"
+  ],
+  "dependencies": [
+    "PLAN-20"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.812334+00:00",
+  "updated_at": "2026-11-26T16:44:27.819332+00:00",
+  "comments": [
+    {
+      "id": "5c63afd4-a37c-4d4b-81b6-442194a06f09",
+      "at": "2026-11-26T16:44:27.799822+00:00",
+      "actor": "builder",
+      "body": "Delivered in the initial commit 1bcced4."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.812334+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "The dashboard loads plan data from /api/items"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-20"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Static HTML/CSS/JS served by the local server; no build step."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-28"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-27"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Build the first dashboard over the API"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:27.780127+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:27.799822+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "5c63afd4-a37c-4d4b-81b6-442194a06f09",
+            "at": "2026-11-26T16:44:27.799822+00:00",
+            "actor": "builder",
+            "body": "Delivered in the initial commit 1bcced4."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:27.819332+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

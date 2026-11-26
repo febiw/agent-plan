@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-98",
+  "type": "task",
+  "parent_id": "PLAN-96",
+  "title": "Add a cancelled status for work that will not be done",
+  "description": "Items cannot be deleted; cancelled work should leave progress rollups honestly.",
+  "acceptance_criteria": [
+    "Cancelled items are excluded from progress and do not block dependents without review",
+    "UI and board show cancelled items"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.733962+00:00",
+  "updated_at": "2026-11-26T16:44:26.733962+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.733962+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Cancelled items are excluded from progress and do not block dependents without review",
+            "UI and board show cancelled items"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Items cannot be deleted; cancelled work should leave progress rollups honestly."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-98"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-96"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Add a cancelled status for work that will not be done"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

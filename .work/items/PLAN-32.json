@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-32",
+  "type": "task",
+  "parent_id": "PLAN-30",
+  "title": "Attribute edits to a local author name",
+  "description": "A plain label kept in the browser's local storage; the first edit prompts for it.",
+  "acceptance_criteria": [
+    "Changes and notes carry the author name",
+    "Until a name is set, the first edit asks for one"
+  ],
+  "dependencies": [
+    "PLAN-31"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.856428+00:00",
+  "updated_at": "2026-11-26T16:44:27.985180+00:00",
+  "comments": [
+    {
+      "id": "8fb6a058-2f92-44d4-aee5-70ee934d9ea8",
+      "at": "2026-11-26T16:44:27.966278+00:00",
+      "actor": "builder",
+      "body": "Delivered in commit ab2066b. This is a label, not authentication."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.856428+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Changes and notes carry the author name",
+            "Until a name is set, the first edit asks for one"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-31"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "A plain label kept in the browser's local storage; the first edit prompts for it."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-32"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-30"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Attribute edits to a local author name"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:27.947050+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:27.966278+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "8fb6a058-2f92-44d4-aee5-70ee934d9ea8",
+            "at": "2026-11-26T16:44:27.966278+00:00",
+            "actor": "builder",
+            "body": "Delivered in commit ab2066b. This is a label, not authentication."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:27.985180+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

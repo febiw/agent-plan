@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-5",
+  "type": "task",
+  "parent_id": "PLAN-3",
+  "title": "Test concurrent creates and comments",
+  "description": "Concurrency tests using multiple writers against one store.",
+  "acceptance_criteria": [
+    "Concurrent creates always yield unique IDs",
+    "Concurrent comments are never lost"
+  ],
+  "dependencies": [
+    "PLAN-4"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.594495+00:00",
+  "updated_at": "2026-11-26T16:44:26.992659+00:00",
+  "comments": [
+    {
+      "id": "992e2d74-b005-4310-bfca-5753afc4e5c8",
+      "at": "2026-11-26T16:44:26.972232+00:00",
+      "actor": "builder",
+      "body": "test_concurrent_creates_are_unique_and_failed_writes_do_not_reuse_ids and test_concurrent_comments_are_not_lost pass."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.594495+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Concurrent creates always yield unique IDs",
+            "Concurrent comments are never lost"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-4"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Concurrency tests using multiple writers against one store."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-5"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-3"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Test concurrent creates and comments"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:26.952549+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:26.972232+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "992e2d74-b005-4310-bfca-5753afc4e5c8",
+            "at": "2026-11-26T16:44:26.972232+00:00",
+            "actor": "builder",
+            "body": "test_concurrent_creates_are_unique_and_failed_writes_do_not_reuse_ids and test_concurrent_comments_are_not_lost pass."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:26.992659+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

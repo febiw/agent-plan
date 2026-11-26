@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-76",
+  "type": "task",
+  "parent_id": "PLAN-73",
+  "title": "Support 200% zoom and 320 px reflow",
+  "description": "Verify layout, drawer and dialogs at high zoom and narrow widths.",
+  "acceptance_criteria": [
+    "No horizontal scrolling at 320 CSS px width",
+    "No content is clipped at 200% zoom"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.427338+00:00",
+  "updated_at": "2026-11-26T16:44:26.427338+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.427338+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "No horizontal scrolling at 320 CSS px width",
+            "No content is clipped at 200% zoom"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Verify layout, drawer and dialogs at high zoom and narrow widths."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-76"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-73"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Support 200% zoom and 320 px reflow"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

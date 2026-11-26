@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-26",
+  "type": "epic",
+  "parent_id": "PLAN-1",
+  "title": "Plan browser UI",
+  "description": "A lightweight, human-readable view of the plan.",
+  "acceptance_criteria": [
+    "A person can see progress and change status or add notes without knowing IDs or revisions"
+  ],
+  "dependencies": [],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.788731+00:00",
+  "updated_at": "2026-11-26T16:44:29.085704+00:00",
+  "comments": [
+    {
+      "id": "50266f0d-00a5-493a-a0d4-a95ba96a881f",
+      "at": "2026-11-26T16:44:29.066569+00:00",
+      "actor": "builder",
+      "body": "The browser UI gives people a calm view of the plan with edit support. Accessibility and security gaps are tracked in the later phases."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.788731+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "A person can see progress and change status or add notes without knowing IDs or revisions"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "A lightweight, human-readable view of the plan."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-26"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-1"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Plan browser UI"
+        },
+        "type": {
+          "from": null,
+          "to": "epic"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:29.047400+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:29.066569+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "50266f0d-00a5-493a-a0d4-a95ba96a881f",
+            "at": "2026-11-26T16:44:29.066569+00:00",
+            "actor": "builder",
+            "body": "The browser UI gives people a calm view of the plan with edit support. Accessibility and security gaps are tracked in the later phases."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:29.085704+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

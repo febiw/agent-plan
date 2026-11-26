@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-21",
+  "type": "task",
+  "parent_id": "PLAN-19",
+  "title": "Restrict the API to loopback with Host/Origin checks, JSON-only mutations, body cap and CSP",
+  "description": "Bind to 127.0.0.1, reject foreign Host/Origin, require application/json, cap bodies at 1 MiB, serve only allowlisted static files, send CSP and no-store headers, 10 s socket timeout.",
+  "acceptance_criteria": [
+    "A foreign Host or Origin header gets 403",
+    "Path traversal to non-allowlisted files returns 404",
+    "Bodies over 1 MiB or with the wrong Content-Type are rejected"
+  ],
+  "dependencies": [
+    "PLAN-20"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.734020+00:00",
+  "updated_at": "2026-11-26T16:44:27.577077+00:00",
+  "comments": [
+    {
+      "id": "8cf91b62-74af-497d-ab6d-1f196bde1c70",
+      "at": "2026-11-26T16:44:27.556559+00:00",
+      "actor": "builder",
+      "body": "test_local_only_requests_validation_and_static_routes passes."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.734020+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "A foreign Host or Origin header gets 403",
+            "Path traversal to non-allowlisted files returns 404",
+            "Bodies over 1 MiB or with the wrong Content-Type are rejected"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-20"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Bind to 127.0.0.1, reject foreign Host/Origin, require application/json, cap bodies at 1 MiB, serve only allowlisted static files, send CSP and no-store headers, 10 s socket timeout."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-21"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-19"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Restrict the API to loopback with Host/Origin checks, JSON-only mutations, body cap and CSP"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:27.536640+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:27.556559+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "8cf91b62-74af-497d-ab6d-1f196bde1c70",
+            "at": "2026-11-26T16:44:27.556559+00:00",
+            "actor": "builder",
+            "body": "test_local_only_requests_validation_and_static_routes passes."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:27.577077+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

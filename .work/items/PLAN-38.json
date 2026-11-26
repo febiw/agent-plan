@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-38",
+  "type": "task",
+  "parent_id": "PLAN-37",
+  "title": "Install the work-planning skill template, keeping local customizations",
+  "description": "agent_plan/templates/SKILL.md written to .github/skills/work-planning/ with a managed marker.",
+  "acceptance_criteria": [
+    "A missing skill is created",
+    "A managed skill is refreshed",
+    "A copy without the marker is kept"
+  ],
+  "dependencies": [
+    "PLAN-25"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.929613+00:00",
+  "updated_at": "2026-11-26T16:44:28.099893+00:00",
+  "comments": [
+    {
+      "id": "fa3c5702-e91e-4673-8d00-46dd4e510340",
+      "at": "2026-11-26T16:44:28.080947+00:00",
+      "actor": "builder",
+      "body": "Delivered in the commit 88e5b70."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.929613+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "A missing skill is created",
+            "A managed skill is refreshed",
+            "A copy without the marker is kept"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-25"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "agent_plan/templates/SKILL.md written to .github/skills/work-planning/ with a managed marker."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-38"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-37"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Install the work-planning skill template, keeping local customizations"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:28.062077+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:28.080947+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "fa3c5702-e91e-4673-8d00-46dd4e510340",
+            "at": "2026-11-26T16:44:28.080947+00:00",
+            "actor": "builder",
+            "body": "Delivered in the commit 88e5b70."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:28.099893+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

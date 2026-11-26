@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-22",
+  "type": "task",
+  "parent_id": "PLAN-19",
+  "title": "Test API errors, conflicts and storage failure reporting",
+  "description": "tests/test_server.py against a live in-process server.",
+  "acceptance_criteria": [
+    "400, 404, 409 and 500 paths are covered"
+  ],
+  "dependencies": [
+    "PLAN-21"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.745395+00:00",
+  "updated_at": "2026-11-26T16:44:27.635176+00:00",
+  "comments": [
+    {
+      "id": "5ad86bbd-c8ed-43e3-affb-41d57c1dc208",
+      "at": "2026-11-26T16:44:27.615570+00:00",
+      "actor": "builder",
+      "body": "test_api_create_read_update_comment_and_conflict and test_corrupt_project_metadata_is_reported_as_storage_failure pass."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.745395+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "400, 404, 409 and 500 paths are covered"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-21"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "tests/test_server.py against a live in-process server."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-22"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-19"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Test API errors, conflicts and storage failure reporting"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:27.596797+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:27.615570+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "5ad86bbd-c8ed-43e3-affb-41d57c1dc208",
+            "at": "2026-11-26T16:44:27.615570+00:00",
+            "actor": "builder",
+            "body": "test_api_create_read_update_comment_and_conflict and test_corrupt_project_metadata_is_reported_as_storage_failure pass."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:27.635176+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

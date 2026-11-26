@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-80",
+  "type": "task",
+  "parent_id": "PLAN-78",
+  "title": "Add a packaging smoke test",
+  "description": "Build, install into a clean virtual environment, run init in a temporary repository and fetch /api/project from ui.",
+  "acceptance_criteria": [
+    "The job fails if web or template files are missing from the package"
+  ],
+  "dependencies": [
+    "PLAN-79"
+  ],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.482338+00:00",
+  "updated_at": "2026-11-26T16:44:26.482338+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.482338+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "The job fails if web or template files are missing from the package"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-79"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Build, install into a clean virtual environment, run init in a temporary repository and fetch /api/project from ui."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-80"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-78"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Add a packaging smoke test"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

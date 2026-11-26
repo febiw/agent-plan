@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-96",
+  "type": "feature",
+  "parent_id": "PLAN-87",
+  "title": "Plan maintenance",
+  "description": "Let people correct a plan without hand-editing files.",
+  "acceptance_criteria": [
+    "Mistakes in structure and scope can be corrected through the tool"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.705021+00:00",
+  "updated_at": "2026-11-26T16:44:26.705021+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.705021+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Mistakes in structure and scope can be corrected through the tool"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Let people correct a plan without hand-editing files."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-96"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-87"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Plan maintenance"
+        },
+        "type": {
+          "from": null,
+          "to": "feature"
+        }
+      }
+    }
+  ]
+}

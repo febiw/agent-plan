@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-12",
+  "type": "task",
+  "parent_id": "PLAN-9",
+  "title": "Enforce start, completion and reopening rules with progress rollups",
+  "description": "A parent closes only after all children are done; reopening cannot leave invalid ancestors or dependents; progress is computed from leaves.",
+  "acceptance_criteria": [
+    "Closing a parent requires at least one child and all direct children done",
+    "A 100% rollup does not close the parent automatically"
+  ],
+  "dependencies": [
+    "PLAN-11"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.650424+00:00",
+  "updated_at": "2026-11-26T16:44:27.286165+00:00",
+  "comments": [
+    {
+      "id": "ce47be10-2449-47e3-883c-569cc0cd983a",
+      "at": "2026-11-26T16:44:27.267274+00:00",
+      "actor": "builder",
+      "body": "Covered by the dependency/status tests in tests/test_store.py."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.650424+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Closing a parent requires at least one child and all direct children done",
+            "A 100% rollup does not close the parent automatically"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-11"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "A parent closes only after all children are done; reopening cannot leave invalid ancestors or dependents; progress is computed from leaves."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-12"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-9"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Enforce start, completion and reopening rules with progress rollups"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:27.247474+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:27.267274+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "ce47be10-2449-47e3-883c-569cc0cd983a",
+            "at": "2026-11-26T16:44:27.267274+00:00",
+            "actor": "builder",
+            "body": "Covered by the dependency/status tests in tests/test_store.py."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:27.286165+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

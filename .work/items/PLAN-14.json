@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-14",
+  "type": "task",
+  "parent_id": "PLAN-13",
+  "title": "Record audit history and comments, and reject stale revisions",
+  "description": "Per-item history, comments, revision counter and ConflictError on mismatch; no-op edits create no revision.",
+  "acceptance_criteria": [
+    "Comments and status changes increment the revision",
+    "A stale revision is rejected with a clear message"
+  ],
+  "dependencies": [
+    "PLAN-4"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.669709+00:00",
+  "updated_at": "2026-11-26T16:44:27.342858+00:00",
+  "comments": [
+    {
+      "id": "c910ec02-fe1d-4b67-b3a7-90909e1a1f53",
+      "at": "2026-11-26T16:44:27.323446+00:00",
+      "actor": "builder",
+      "body": "test_history_comments_and_revision_conflicts passes; the CLI reports 'Stale revision' (tests/test_cli.py)."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.669709+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Comments and status changes increment the revision",
+            "A stale revision is rejected with a clear message"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-4"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Per-item history, comments, revision counter and ConflictError on mismatch; no-op edits create no revision."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-14"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-13"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Record audit history and comments, and reject stale revisions"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:27.304860+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:27.323446+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "c910ec02-fe1d-4b67-b3a7-90909e1a1f53",
+            "at": "2026-11-26T16:44:27.323446+00:00",
+            "actor": "builder",
+            "body": "test_history_comments_and_revision_conflicts passes; the CLI reports 'Stale revision' (tests/test_cli.py)."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:27.342858+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

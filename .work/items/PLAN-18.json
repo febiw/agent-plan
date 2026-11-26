@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-18",
+  "type": "task",
+  "parent_id": "PLAN-16",
+  "title": "Test CLI persistence, filters, revisions and errors",
+  "description": "End-to-end subprocess test of the CLI against a temporary plan.",
+  "acceptance_criteria": [
+    "Ready filtering, stale revisions and conflicting flags are exercised"
+  ],
+  "dependencies": [
+    "PLAN-17"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.705853+00:00",
+  "updated_at": "2026-11-26T16:44:27.457810+00:00",
+  "comments": [
+    {
+      "id": "d7ff800f-7cef-4cd2-9029-719e04cda773",
+      "at": "2026-11-26T16:44:27.438735+00:00",
+      "actor": "builder",
+      "body": "test_cli_persistence_filters_revisions_and_explicit_errors passes."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.705853+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Ready filtering, stale revisions and conflicting flags are exercised"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-17"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "End-to-end subprocess test of the CLI against a temporary plan."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-18"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-16"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Test CLI persistence, filters, revisions and errors"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:27.419425+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:27.438735+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "d7ff800f-7cef-4cd2-9029-719e04cda773",
+            "at": "2026-11-26T16:44:27.438735+00:00",
+            "actor": "builder",
+            "body": "test_cli_persistence_filters_revisions_and_explicit_errors passes."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:27.457810+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

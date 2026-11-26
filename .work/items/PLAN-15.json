@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-15",
+  "type": "epic",
+  "parent_id": "PLAN-1",
+  "title": "Agent and automation interfaces",
+  "description": "How agents and scripts read and change the plan.",
+  "acceptance_criteria": [
+    "Agents can plan and execute work without hand-editing JSON",
+    "The local API is not reachable from other hosts or web origins"
+  ],
+  "dependencies": [],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.677686+00:00",
+  "updated_at": "2026-11-26T16:44:29.315881+00:00",
+  "comments": [
+    {
+      "id": "279e2b30-727e-4a2e-b13c-2b6cfcca0e7a",
+      "at": "2026-11-26T16:44:29.296189+00:00",
+      "actor": "builder",
+      "body": "Agents and scripts can drive the plan through the CLI or a loopback-only API, and the skill tells agents how, including what must never be recorded."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.677686+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Agents can plan and execute work without hand-editing JSON",
+            "The local API is not reachable from other hosts or web origins"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "How agents and scripts read and change the plan."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-15"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-1"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Agent and automation interfaces"
+        },
+        "type": {
+          "from": null,
+          "to": "epic"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:29.276466+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:29.296189+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "279e2b30-727e-4a2e-b13c-2b6cfcca0e7a",
+            "at": "2026-11-26T16:44:29.296189+00:00",
+            "actor": "builder",
+            "body": "Agents and scripts can drive the plan through the CLI or a loopback-only API, and the skill tells agents how, including what must never be recorded."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:29.315881+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

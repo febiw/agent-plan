@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-1",
+  "type": "phase",
+  "parent_id": null,
+  "title": "Proof of concept: local Git-backed planning",
+  "description": "A dependency-free tool where agents and people create, track and view a four-level plan stored as reviewable per-item JSON files.",
+  "acceptance_criteria": [
+    "An agent can build and update a phase/epic/feature/task plan through the CLI or API with enforced rules",
+    "A person can browse and nudge the same plan in a browser",
+    "Every item is a separate JSON file that diffs cleanly in Git"
+  ],
+  "dependencies": [],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.567034+00:00",
+  "updated_at": "2026-11-26T16:44:29.680852+00:00",
+  "comments": [
+    {
+      "id": "88fe28ae-5d3a-49f3-b86d-00697848f3e6",
+      "at": "2026-11-26T16:44:29.659640+00:00",
+      "actor": "builder",
+      "body": "The proof of concept is complete: store, CLI, API, skill and UI work together and 15 automated tests pass. Known limitations (no authentication, accessibility gaps, no Windows support) are planned in the later phases."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.567034+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "An agent can build and update a phase/epic/feature/task plan through the CLI or API with enforced rules",
+            "A person can browse and nudge the same plan in a browser",
+            "Every item is a separate JSON file that diffs cleanly in Git"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "A dependency-free tool where agents and people create, track and view a four-level plan stored as reviewable per-item JSON files."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-1"
+        },
+        "parent_id": {
+          "from": null,
+          "to": null
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Proof of concept: local Git-backed planning"
+        },
+        "type": {
+          "from": null,
+          "to": "phase"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:29.638901+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:29.659640+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "88fe28ae-5d3a-49f3-b86d-00697848f3e6",
+            "at": "2026-11-26T16:44:29.659640+00:00",
+            "actor": "builder",
+            "body": "The proof of concept is complete: store, CLI, API, skill and UI work together and 15 automated tests pass. Known limitations (no authentication, accessibility gaps, no Windows support) are planned in the later phases."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:29.680852+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

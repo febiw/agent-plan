@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-92",
+  "type": "task",
+  "parent_id": "PLAN-91",
+  "title": "Add agent-plan next to claim the next ready task atomically",
+  "description": "Select a ready task, mark it in progress and return it under one lock.",
+  "acceptance_criteria": [
+    "Two concurrent callers never receive the same task",
+    "The skill documents it"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.647526+00:00",
+  "updated_at": "2026-11-26T16:44:26.647526+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.647526+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Two concurrent callers never receive the same task",
+            "The skill documents it"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Select a ready task, mark it in progress and return it under one lock."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-92"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-91"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Add agent-plan next to claim the next ready task atomically"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

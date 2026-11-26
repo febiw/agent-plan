@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-61",
+  "type": "task",
+  "parent_id": "PLAN-59",
+  "title": "Bound the build requirement and document installing from a tagged release",
+  "description": "pyproject.toml currently requires setuptools>=61 without an upper bound.",
+  "acceptance_criteria": [
+    "Build requirements are bounded",
+    "The README shows installing from a tag, not a moving branch"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.219791+00:00",
+  "updated_at": "2026-11-26T16:44:26.219791+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.219791+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Build requirements are bounded",
+            "The README shows installing from a tag, not a moving branch"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "pyproject.toml currently requires setuptools>=61 without an upper bound."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-61"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-59"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Bound the build requirement and document installing from a tagged release"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

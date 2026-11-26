@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-17",
+  "type": "task",
+  "parent_id": "PLAN-16",
+  "title": "Implement JSON CLI commands",
+  "description": "init, project, list (with --ready/--type/--status filters), show, create, update, comment, validate, serve.",
+  "acceptance_criteria": [
+    "Each command prints JSON on success",
+    "Invalid input exits nonzero with an explanatory stderr message"
+  ],
+  "dependencies": [
+    "PLAN-14",
+    "PLAN-12"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.694910+00:00",
+  "updated_at": "2026-11-26T16:44:27.400098+00:00",
+  "comments": [
+    {
+      "id": "eaccb013-797b-409f-8ba1-ff216411c705",
+      "at": "2026-11-26T16:44:27.380862+00:00",
+      "actor": "builder",
+      "body": "Delivered in the initial commit 1bcced4."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.694910+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Each command prints JSON on success",
+            "Invalid input exits nonzero with an explanatory stderr message"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-14",
+            "PLAN-12"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "init, project, list (with --ready/--type/--status filters), show, create, update, comment, validate, serve."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-17"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-16"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Implement JSON CLI commands"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:27.362262+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:27.380862+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "eaccb013-797b-409f-8ba1-ff216411c705",
+            "at": "2026-11-26T16:44:27.380862+00:00",
+            "actor": "builder",
+            "body": "Delivered in the initial commit 1bcced4."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:27.400098+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

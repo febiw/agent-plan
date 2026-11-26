@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-25",
+  "type": "task",
+  "parent_id": "PLAN-23",
+  "title": "Add a never-write-sensitive-data rule to the skill and Copilot instructions",
+  "description": "All work items are committed to Git, so secrets, personal data and raw logs must not be recorded.",
+  "acceptance_criteria": [
+    "The skill lists what must never be written and what to do if it happens",
+    "The Copilot instructions repeat the rule in short form"
+  ],
+  "dependencies": [
+    "PLAN-24"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.776275+00:00",
+  "updated_at": "2026-11-26T16:44:27.760637+00:00",
+  "comments": [
+    {
+      "id": "6108aae5-98ae-4b5e-9a77-fb9463edfac1",
+      "at": "2026-11-26T16:44:27.740674+00:00",
+      "actor": "builder",
+      "body": "Delivered in the commit 88e5b70."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.776275+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "The skill lists what must never be written and what to do if it happens",
+            "The Copilot instructions repeat the rule in short form"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-24"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "All work items are committed to Git, so secrets, personal data and raw logs must not be recorded."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-25"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-23"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Add a never-write-sensitive-data rule to the skill and Copilot instructions"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:27.721353+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:27.740674+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "6108aae5-98ae-4b5e-9a77-fb9463edfac1",
+            "at": "2026-11-26T16:44:27.740674+00:00",
+            "actor": "builder",
+            "body": "Delivered in the commit 88e5b70."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:27.760637+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

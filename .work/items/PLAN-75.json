@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-75",
+  "type": "task",
+  "parent_id": "PLAN-73",
+  "title": "Give progress, the plan tree and board columns accessible roles and names",
+  "description": "Expose percentages and statuses as text for assistive technology and group board columns.",
+  "acceptance_criteria": [
+    "Progress values are available to screen readers",
+    "Board columns and plan levels have accessible names"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.414979+00:00",
+  "updated_at": "2026-11-26T16:44:26.414979+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.414979+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Progress values are available to screen readers",
+            "Board columns and plan levels have accessible names"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Expose percentages and statuses as text for assistive technology and group board columns."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-75"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-73"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Give progress, the plan tree and board columns accessible roles and names"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

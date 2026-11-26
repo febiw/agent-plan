@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-16",
+  "type": "feature",
+  "parent_id": "PLAN-15",
+  "title": "Command-line interface",
+  "description": "JSON-emitting commands for every plan operation.",
+  "acceptance_criteria": [
+    "Every successful command prints JSON; failures go to stderr with a nonzero exit"
+  ],
+  "dependencies": [],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.686372+00:00",
+  "updated_at": "2026-11-26T16:44:29.256344+00:00",
+  "comments": [
+    {
+      "id": "a60dbd0c-8692-4bd9-aac0-d3d777ba0b49",
+      "at": "2026-11-26T16:44:29.236668+00:00",
+      "actor": "builder",
+      "body": "All child tasks are complete with recorded evidence; acceptance criteria met: Every successful command prints JSON; failures go to stderr with a nonzero exit."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.686372+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Every successful command prints JSON; failures go to stderr with a nonzero exit"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "JSON-emitting commands for every plan operation."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-16"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-15"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Command-line interface"
+        },
+        "type": {
+          "from": null,
+          "to": "feature"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:29.218556+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:29.236668+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "a60dbd0c-8692-4bd9-aac0-d3d777ba0b49",
+            "at": "2026-11-26T16:44:29.236668+00:00",
+            "actor": "builder",
+            "body": "All child tasks are complete with recorded evidence; acceptance criteria met: Every successful command prints JSON; failures go to stderr with a nonzero exit."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:29.256344+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

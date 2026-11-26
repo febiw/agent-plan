@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-83",
+  "type": "task",
+  "parent_id": "PLAN-82",
+  "title": "Add automated axe-core checks to CI as development-only tooling",
+  "description": "Run against the served UI with seeded data; keep Node tooling out of the runtime dependencies.",
+  "acceptance_criteria": [
+    "CI fails on serious or critical violations",
+    "The installed tool still needs no third-party runtime dependencies"
+  ],
+  "dependencies": [
+    "PLAN-79",
+    "PLAN-67"
+  ],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.519414+00:00",
+  "updated_at": "2026-11-26T16:44:26.519414+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.519414+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "CI fails on serious or critical violations",
+            "The installed tool still needs no third-party runtime dependencies"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-79",
+            "PLAN-67"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Run against the served UI with seeded data; keep Node tooling out of the runtime dependencies."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-83"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-82"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Add automated axe-core checks to CI as development-only tooling"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

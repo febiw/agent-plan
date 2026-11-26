@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-43",
+  "type": "feature",
+  "parent_id": "PLAN-34",
+  "title": "Client quick-start documentation",
+  "description": "README leads with install, init, Copilot use and the UI.",
+  "acceptance_criteria": [
+    "A new developer can follow the README from install to viewing a plan"
+  ],
+  "dependencies": [],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.995107+00:00",
+  "updated_at": "2026-11-26T16:44:28.623022+00:00",
+  "comments": [
+    {
+      "id": "b6902d55-15d1-4672-994f-f0edd647337e",
+      "at": "2026-11-26T16:44:28.604019+00:00",
+      "actor": "builder",
+      "body": "All child tasks are complete with recorded evidence; acceptance criteria met: A new developer can follow the README from install to viewing a plan."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.995107+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "A new developer can follow the README from install to viewing a plan"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "README leads with install, init, Copilot use and the UI."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-43"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-34"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Client quick-start documentation"
+        },
+        "type": {
+          "from": null,
+          "to": "feature"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:28.584595+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:28.604019+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "b6902d55-15d1-4672-994f-f0edd647337e",
+            "at": "2026-11-26T16:44:28.604019+00:00",
+            "actor": "builder",
+            "body": "All child tasks are complete with recorded evidence; acceptance criteria met: A new developer can follow the README from install to viewing a plan."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:28.623022+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

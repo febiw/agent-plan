@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-6",
+  "type": "feature",
+  "parent_id": "PLAN-2",
+  "title": "Project keys and sequential IDs",
+  "description": "Immutable 3-4 letter project key with one ID sequence across all levels.",
+  "acceptance_criteria": [
+    "IDs such as PLAN-12 are allocated automatically and never reused",
+    "Initialization never overwrites existing work"
+  ],
+  "dependencies": [],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.601796+00:00",
+  "updated_at": "2026-11-26T16:44:29.497390+00:00",
+  "comments": [
+    {
+      "id": "c70e4bac-31a5-4fad-bc8d-0ae933dfd9ec",
+      "at": "2026-11-26T16:44:29.477655+00:00",
+      "actor": "builder",
+      "body": "All child tasks are complete with recorded evidence; acceptance criteria met: IDs such as PLAN-12 are allocated automatically and never reused; Initialization never overwrites existing work."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.601796+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "IDs such as PLAN-12 are allocated automatically and never reused",
+            "Initialization never overwrites existing work"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Immutable 3-4 letter project key with one ID sequence across all levels."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-6"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-2"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Project keys and sequential IDs"
+        },
+        "type": {
+          "from": null,
+          "to": "feature"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:29.457986+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:29.477655+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "c70e4bac-31a5-4fad-bc8d-0ae933dfd9ec",
+            "at": "2026-11-26T16:44:29.477655+00:00",
+            "actor": "builder",
+            "body": "All child tasks are complete with recorded evidence; acceptance criteria met: IDs such as PLAN-12 are allocated automatically and never reused; Initialization never overwrites existing work."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:29.497390+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

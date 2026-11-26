@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-57",
+  "type": "task",
+  "parent_id": "PLAN-56",
+  "title": "Reject likely secrets when creating or editing items and comments",
+  "description": "Pattern checks for private keys, cloud and API tokens, and credential-bearing URLs, with a clear error and nothing written.",
+  "acceptance_criteria": [
+    "Each pattern class has a failing-write test",
+    "A short allow-list or override path exists for false positives",
+    "The skill documents the check"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.169729+00:00",
+  "updated_at": "2026-11-26T16:44:26.169729+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.169729+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Each pattern class has a failing-write test",
+            "A short allow-list or override path exists for false positives",
+            "The skill documents the check"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Pattern checks for private keys, cloud and API tokens, and credential-bearing URLs, with a clear error and nothing written."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-57"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-56"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Reject likely secrets when creating or editing items and comments"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

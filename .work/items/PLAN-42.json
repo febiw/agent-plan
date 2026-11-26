@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-42",
+  "type": "task",
+  "parent_id": "PLAN-41",
+  "title": "Add the ui command with free-port fallback and --no-browser",
+  "description": "Starts at port 8765, moves to the next free port, prints the URL and refuses to run without a plan.",
+  "acceptance_criteria": [
+    "A busy default port falls back to the next free port",
+    "Running ui without a plan explains that init is needed and creates no files"
+  ],
+  "dependencies": [
+    "PLAN-29",
+    "PLAN-40"
+  ],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.984504+00:00",
+  "updated_at": "2026-11-26T16:44:28.279670+00:00",
+  "comments": [
+    {
+      "id": "7eb636b3-e0e4-492b-bf67-8b59dc94ac54",
+      "at": "2026-11-26T16:44:28.260436+00:00",
+      "actor": "builder",
+      "body": "Delivered in the commit 88e5b70. Port fallback has an automated test; the missing-plan error was verified manually."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.984504+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "A busy default port falls back to the next free port",
+            "Running ui without a plan explains that init is needed and creates no files"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-29",
+            "PLAN-40"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Starts at port 8765, moves to the next free port, prints the URL and refuses to run without a plan."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-42"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-41"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Add the ui command with free-port fallback and --no-browser"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:28.239658+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:28.260436+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "7eb636b3-e0e4-492b-bf67-8b59dc94ac54",
+            "at": "2026-11-26T16:44:28.260436+00:00",
+            "actor": "builder",
+            "body": "Delivered in the commit 88e5b70. Port fallback has an automated test; the missing-plan error was verified manually."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:28.279670+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

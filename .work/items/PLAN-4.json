@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-4",
+  "type": "task",
+  "parent_id": "PLAN-3",
+  "title": "Implement one-file-per-item JSON storage with advisory lock and atomic replace",
+  "description": "agent_plan/store.py: flock-based store lock, temp file + fsync + os.replace, per-item rewrite.",
+  "acceptance_criteria": [
+    "Writes go through a temp file, fsync and os.replace while holding the store lock",
+    "Updating one item leaves every other item file byte-identical"
+  ],
+  "dependencies": [],
+  "status": "done",
+  "revision": 4,
+  "created_at": "2026-11-26T16:44:25.588124+00:00",
+  "updated_at": "2026-11-26T16:44:26.932325+00:00",
+  "comments": [
+    {
+      "id": "e8d454e2-2648-4c27-a792-dafb5a8f6599",
+      "at": "2026-11-26T16:44:26.912357+00:00",
+      "actor": "builder",
+      "body": "Delivered in the initial commit 1bcced4. test_only_the_changed_item_is_rewritten_and_corruption_is_explicit passes."
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:25.588124+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Writes go through a temp file, fsync and os.replace while holding the store lock",
+            "Updating one item leaves every other item file byte-identical"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "agent_plan/store.py: flock-based store lock, temp file + fsync + os.replace, per-item rewrite."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-4"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-3"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Implement one-file-per-item JSON storage with advisory lock and atomic replace"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-26T16:44:26.892112+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-26T16:44:26.912357+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "e8d454e2-2648-4c27-a792-dafb5a8f6599",
+            "at": "2026-11-26T16:44:26.912357+00:00",
+            "actor": "builder",
+            "body": "Delivered in the initial commit 1bcced4. test_only_the_changed_item_is_rewritten_and_corruption_is_explicit passes."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-26T16:44:26.932325+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
+        }
+      }
+    }
+  ]
+}

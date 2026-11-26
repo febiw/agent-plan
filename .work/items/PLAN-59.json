@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-59",
+  "type": "feature",
+  "parent_id": "PLAN-50",
+  "title": "File-system and supply-chain safety",
+  "description": "Harden how the store reads files and how the tool is installed.",
+  "acceptance_criteria": [
+    "Unexpected file-system objects are not followed",
+    "Installation inputs are pinned or verifiable"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.195250+00:00",
+  "updated_at": "2026-11-26T16:44:26.195250+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.195250+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Unexpected file-system objects are not followed",
+            "Installation inputs are pinned or verifiable"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Harden how the store reads files and how the tool is installed."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-59"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-50"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "File-system and supply-chain safety"
+        },
+        "type": {
+          "from": null,
+          "to": "feature"
+        }
+      }
+    }
+  ]
+}

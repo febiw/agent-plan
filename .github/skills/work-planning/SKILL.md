@@ -12,16 +12,11 @@ large mutable Markdown plan.
 ## Locate the tool and existing plan
 
 In this repository, run `python3 -m agent_plan` from the repository root.
-Data defaults to `.work/items/<id>.json`. For another project, run from the
-tool's directory with `--root /absolute/path/to/project/.work` **before** the
-subcommand. Do not assume the module is installed globally.
-
-**Keep the tool's real backlog separate from its demo.** `.work/` is for
-Agent Plan's own real work and may be committed. The generator
-`python3 -m examples.create_demo` creates simulated commerce data in ignored
-`.demo-work/`; browse it with `python3 -m agent_plan --root .demo-work serve`.
-Commit the generator, not the demo output. Never treat demo completion,
-comments or acceptance evidence as real work; `project` reports `is_demo`.
+Data defaults to `.work/items/<id>.json`. This repository's `.work/` (project
+key `PLAN`) is the **real, committed backlog for developing Agent Plan itself**;
+all of it describes actual work, so record only genuine progress and evidence.
+Application repositories use the installed `agent-plan` command instead, via
+the template in `agent_plan/templates/SKILL.md`.
 
 1. Read the user's outcome, constraints and existing code.
 2. For an existing plan, run `python3 -m agent_plan project`,
@@ -29,8 +24,9 @@ comments or acceptance evidence as real work; `project` reports `is_demo`.
 3. Inspect relevant existing items using `show <id>`. Reuse items rather than
    creating duplicate plans. Never overwrite a work directory.
 4. If no plan exists, choose a 3-4 uppercase letter project key and run
-   `init --key APP`. The key is immutable. Only use `--demo` for simulated work.
-   All commands emit JSON. Initialization never overwrites existing work items.
+   `init --key APP --data-only`. The key is immutable. Only use `--demo` for
+   simulated work. All commands emit JSON. Initialization never overwrites
+   existing work items.
 
 ## Never write sensitive data
 

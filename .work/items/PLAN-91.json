@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-91",
+  "type": "feature",
+  "parent_id": "PLAN-87",
+  "title": "Agent ergonomics",
+  "description": "Reduce revision bookkeeping and partial writes for agents.",
+  "acceptance_criteria": [
+    "Common agent flows take one command and are safe under concurrency"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-26T16:44:26.631234+00:00",
+  "updated_at": "2026-11-26T16:44:26.631234+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-26T16:44:26.631234+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Common agent flows take one command and are safe under concurrency"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Reduce revision bookkeeping and partial writes for agents."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-91"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-87"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Agent ergonomics"
+        },
+        "type": {
+          "from": null,
+          "to": "feature"
+        }
+      }
+    }
+  ]
+}
