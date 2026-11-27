@@ -6,27 +6,22 @@ database server, cloud service, or LLM API key.
 
 ## Quick start for a new application
 
-### 0. Install Agent Plan (once per machine)
+### 1. Create a virtual environment and install Agent Plan
+
+From your application's repository root (`mkdir my-shop && cd my-shop && git init`
+for a new one):
 
 ```sh
-pipx install /path/to/agent-plan     # or: pipx install git+<this repo's URL>
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install /path/to/agent-plan
 ```
 
-[pipx](https://pipx.pypa.io/) puts the `agent-plan` command on your `PATH` in an
-isolated environment; run `pipx ensurepath` once if the command isn't found.
-Without pipx, `python3 -m pip install --user /path/to/agent-plan` also works if
-pip's user `bin` directory is on `PATH`. Installation downloads `setuptools`
-to build the package; Agent Plan itself has no runtime dependencies. After
-pulling a new version, run `pipx install --force /path/to/agent-plan`.
-
-### 1. Create your application's repository
-
-```sh
-mkdir my-shop && cd my-shop
-git init
-```
-
-An existing repository works too; run the following from its root.
+Upgrading pip first matters: older pips (such as Apple's bundled pip 21) install
+an empty `UNKNOWN` package and no `agent-plan` command. Add `.venv/` to your
+`.gitignore`. In VS Code, select `.venv` as the Python interpreter so new
+terminals (including Copilot's) activate it automatically.
 
 ### 2. Run `agent-plan init`
 
@@ -76,6 +71,7 @@ enforce anything, so review its plan changes like any other diff.
 ### 4. View the plan
 
 ```sh
+source .venv/bin/activate    # if this terminal hasn't activated it already
 agent-plan ui
 ```
 
