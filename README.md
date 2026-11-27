@@ -355,11 +355,18 @@ python3 -m agent_plan validate     # this repository's own backlog
 
 Tests cover invalid hierarchy/input, dependency cycles, inherited blockers,
 closure/reopening rules, history, comments, persistence, concurrent writers,
-revision conflicts, API errors and loopback-only request checks.
+revision conflicts, API errors, loopback-only request checks, security headers
+and symbolic-link refusal.
 
 This is a small trusted-local tool, not a hardened multi-user web service.
 It binds only to `127.0.0.1`, rejects foreign Host/Origin headers, requires JSON
-mutations, caps request bodies and serves only allowlisted static files.
+mutations, caps request bodies and serves only allowlisted static files. Every
+response, including errors, carries a restrictive Content-Security-Policy,
+`X-Content-Type-Options: nosniff`, `Cache-Control: no-store`,
+`Referrer-Policy: no-referrer`, `Cross-Origin-Resource-Policy: same-origin` and
+a `Permissions-Policy` that disables browser features the UI does not use.
+The store refuses to follow symbolic links: a linked work directory, `items`
+directory, `project.json`, lock file or item file is reported as a storage error.
 It has no authentication: any trusted local process can act as any actor. Don't
 expose it through a proxy/tunnel or put secrets in work items. Use a local
 filesystem, not NFS/cloud-sync storage. Python's built-in HTTP server and POSIX

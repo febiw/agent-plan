@@ -9,11 +9,18 @@
     "Tests assert each header on every response type"
   ],
   "dependencies": [],
-  "status": "pending",
-  "revision": 1,
+  "status": "done",
+  "revision": 4,
   "created_at": "2026-11-26T16:44:26.132542+00:00",
-  "updated_at": "2026-11-26T16:44:26.132542+00:00",
-  "comments": [],
+  "updated_at": "2026-11-27T16:07:33.877879+00:00",
+  "comments": [
+    {
+      "id": "52a69bb0-1f61-4aa2-bae4-cd5701a2f212",
+      "at": "2026-11-27T16:07:33.749510+00:00",
+      "actor": "builder",
+      "body": "Security headers now live in a SECURITY_HEADERS map in server.py, emitted from an end_headers override: added Referrer-Policy: no-referrer, Cross-Origin-Resource-Policy: same-origin and a Permissions-Policy disabling unused browser features. Because send_error() responses now pass through the same override, the base handler's 501 responses also carry CSP, nosniff and no-store (previously they had none). test_security_headers_on_every_response_type asserts every header on JSON 200/201/400/403/404/409/500, the HTML, JS and CSS assets and a 501 from send_error; it fails against the previous code. Full unit suite (17 tests) passes and the UI still loads the plan with the new headers. README security section updated."
+    }
+  ],
   "history": [
     {
       "revision": 1,
@@ -54,6 +61,47 @@
         "type": {
           "from": null,
           "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-27T16:04:54.768950+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-27T16:07:33.749510+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "52a69bb0-1f61-4aa2-bae4-cd5701a2f212",
+            "at": "2026-11-27T16:07:33.749510+00:00",
+            "actor": "builder",
+            "body": "Security headers now live in a SECURITY_HEADERS map in server.py, emitted from an end_headers override: added Referrer-Policy: no-referrer, Cross-Origin-Resource-Policy: same-origin and a Permissions-Policy disabling unused browser features. Because send_error() responses now pass through the same override, the base handler's 501 responses also carry CSP, nosniff and no-store (previously they had none). test_security_headers_on_every_response_type asserts every header on JSON 200/201/400/403/404/409/500, the HTML, JS and CSS assets and a 501 from send_error; it fails against the previous code. Full unit suite (17 tests) passes and the UI still loads the plan with the new headers. README security section updated."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-27T16:07:33.877879+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
         }
       }
     }

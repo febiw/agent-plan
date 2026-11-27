@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-108",
+  "type": "feature",
+  "parent_id": "PLAN-107",
+  "title": "Pending review as the initial status",
+  "description": "Add a pending review status that new items enter by default, with explicit, audited review transitions across the store, CLI, API, UI and skills.",
+  "acceptance_criteria": [
+    "create persists new items as pending review by default",
+    "Items awaiting review are excluded from list --ready and cannot move to in progress or done",
+    "Approving an item moves it to To do and records the reviewer and decision in history",
+    "The UI and both skills show and explain the review step"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-27T16:07:52.699949+00:00",
+  "updated_at": "2026-11-27T16:07:52.699949+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-27T16:07:52.699949+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "create persists new items as pending review by default",
+            "Items awaiting review are excluded from list --ready and cannot move to in progress or done",
+            "Approving an item moves it to To do and records the reviewer and decision in history",
+            "The UI and both skills show and explain the review step"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Add a pending review status that new items enter by default, with explicit, audited review transitions across the store, CLI, API, UI and skills."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-108"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-107"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Pending review as the initial status"
+        },
+        "type": {
+          "from": null,
+          "to": "feature"
+        }
+      }
+    }
+  ]
+}

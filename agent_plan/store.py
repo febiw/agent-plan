@@ -17,6 +17,7 @@ EDITABLE = {"title", "description", "acceptance_criteria", "dependencies", "stat
 CREATE_FIELDS = EDITABLE | {"id", "type", "parent_id"}
 ID_PATTERN = re.compile(r"[A-Z]{3,4}-[1-9][0-9]*\Z")
 KEY_PATTERN = re.compile(r"[A-Z]{3,4}\Z")
+NOFOLLOW = getattr(os, "O_NOFOLLOW", 0)
 
 
 class ValidationError(Exception):
@@ -70,7 +71,9 @@ def string_list(value, field):
 
 class Store:
     def __init__(self, root):
-        self.root = Path(root).resolve()
+        root = Path(os.path.abspath(root))
+        # Resolve only the parents so a symlinked work directory is refused rather than followed.
+        self.root = root.parent.resolve() / root.name if root.name else root
         self.items_dir = self.root / "items"
         self.project_path = self.root / "project.json"
 
@@ -93,7 +96,7 @@ class Store:
 
     def _project(self):
         try:
-            project = json.loads(self.project_path.read_text(encoding="utf-8"))
+            project = json.loads(self._read_text(self.project_path))
         except FileNotFoundError as exc:
             raise StorageError("Project is not initialized; run 'agent-plan init' in your repository") from exc
         except (OSError, ValueError) as exc:
@@ -114,10 +117,23 @@ class Store:
         with self._locked():
             return self._project()
 
+    @staticmethod
+    def _refuse_link(path):
+        if path.is_symlink():
+            raise StorageError(f"Refusing to follow symbolic link {path}; work directories and item files must not be links")
+
+    def _read_text(self, path):
+        self._refuse_link(path)
+        with os.fdopen(os.open(path, os.O_RDONLY | NOFOLLOW), encoding="utf-8") as source:
+            return source.read()
+
     @contextmanager
     def _locked(self):
+        lock_path = self.root / ".lock"
+        for path in (self.root, self.items_dir, self.project_path, lock_path):
+            self._refuse_link(path)
         self.items_dir.mkdir(parents=True, exist_ok=True)
-        with (self.root / ".lock").open("a") as lock:
+        with os.fdopen(os.open(lock_path, os.O_WRONLY | os.O_CREAT | os.O_APPEND | NOFOLLOW, 0o644), "a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             try:
                 yield
@@ -129,7 +145,7 @@ class Store:
         items = {}
         for path in sorted(self.items_dir.glob("*.json")):
             try:
-                item = json.loads(path.read_text(encoding="utf-8"))
+                item = json.loads(self._read_text(path))
                 if not isinstance(item, dict) or item.get("id") != path.stem:
                     raise ValidationError("filename and item ID must match")
                 self._validate_record(item)

@@ -183,6 +183,38 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(item["revision"], 13)
         self.assertEqual(len(item["history"]), 13)
 
+    def test_symlinked_work_directories_and_item_files_are_refused(self):
+        outside = Path(self.directory.name) / "outside"
+        outside.mkdir()
+        item_path = self.store.items_dir / "TEST-4.json"
+        item_target = outside / "TEST-4.json"
+        item_path.replace(item_target)
+        item_path.symlink_to(item_target)
+        before = item_target.read_text()
+        for action in (self.store.list, lambda: self.store.comment("TEST-4", "Must not be written")):
+            with self.assertRaisesRegex(ValidationError, "symbolic link"):
+                action()
+        self.assertEqual(item_target.read_text(), before)
+        item_path.unlink()
+        item_target.replace(item_path)
+
+        items_target = outside / "items"
+        self.store.items_dir.replace(items_target)
+        self.store.items_dir.symlink_to(items_target, target_is_directory=True)
+        for action in (self.store.list, lambda: self.create("phase", "Must not be written")):
+            with self.assertRaisesRegex(ValidationError, "symbolic link"):
+                action()
+        self.assertEqual(len(list(items_target.glob("*.json"))), 4)
+        self.store.items_dir.unlink()
+        items_target.replace(self.store.items_dir)
+        self.assertEqual(len(self.store.list()), 4)
+
+        linked = Store(Path(self.directory.name) / "linked-work")
+        linked.root.symlink_to(self.store.root, target_is_directory=True)
+        self.assertTrue(linked.root.is_symlink())
+        with self.assertRaisesRegex(ValidationError, "symbolic link"):
+            linked.list()
+
     def test_only_the_changed_item_is_rewritten_and_corruption_is_explicit(self):
         parent = self.store.items_dir / "TEST-1.json"
         before = parent.read_bytes()

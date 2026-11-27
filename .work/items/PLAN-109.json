@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-109",
+  "type": "task",
+  "parent_id": "PLAN-108",
+  "title": "Design the review workflow and its transitions",
+  "description": "Decide the status name and allowed transitions; whether review applies to every level or only some; whether approving a parent approves its descendants; how returned or rejected items relate to the planned cancelled status (PLAN-98); whether review is opt-in per project; how existing items are migrated; and how readiness and progress treat unreviewed items. Confirm the resulting task breakdown fits the direction of the system before implementation starts.",
+  "acceptance_criteria": [
+    "A recorded decision covers the status model, allowed transitions, scope by item type, migration and the effect on readiness and progress"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-27T16:07:52.771231+00:00",
+  "updated_at": "2026-11-27T16:07:52.771231+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-27T16:07:52.771231+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "A recorded decision covers the status model, allowed transitions, scope by item type, migration and the effect on readiness and progress"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "Decide the status name and allowed transitions; whether review applies to every level or only some; whether approving a parent approves its descendants; how returned or rejected items relate to the planned cancelled status (PLAN-98); whether review is opt-in per project; how existing items are migrated; and how readiness and progress treat unreviewed items. Confirm the resulting task breakdown fits the direction of the system before implementation starts."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-109"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-108"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Design the review workflow and its transitions"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

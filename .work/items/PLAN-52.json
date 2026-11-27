@@ -9,11 +9,18 @@
     "A recorded decision states the threat addressed, the chosen mechanism and what remains out of scope"
   ],
   "dependencies": [],
-  "status": "pending",
-  "revision": 1,
+  "status": "in_progress",
+  "revision": 3,
   "created_at": "2026-11-26T16:44:26.101322+00:00",
-  "updated_at": "2026-11-26T16:44:26.101322+00:00",
-  "comments": [],
+  "updated_at": "2026-11-27T16:07:34.322910+00:00",
+  "comments": [
+    {
+      "id": "ffb8f8f9-7fbd-4fee-a71d-fd5e210807e1",
+      "at": "2026-11-27T16:07:34.322910+00:00",
+      "actor": "builder",
+      "body": "Progress so far (decision not yet recorded): (1) The CLI uses the Store directly and never calls the HTTP API, so a token affects only the browser UI and direct API callers such as the README curl examples, not agents using the CLI. (2) app.js makes same-origin fetch calls to /api, so a token in the opened URL could be exchanged on first load for an HttpOnly, SameSite=Strict cookie and stripped from the address bar by a redirect, keeping it out of history and away from page script. (3) Browsers scope cookies by host, not port, so two agent-plan ui instances for different repositories on 127.0.0.1 would overwrite one shared cookie name; the cookie name must be per port or per run. (4) Referrer-Policy: no-referrer from PLAN-54 already stops a URL token leaking via the Referer header. Still open: how non-browser clients present the token (Authorization header with the token printed at startup, or a user-only token file outside .work), and stating what stays out of scope, since processes running as the same OS user can read the terminal output."
+    }
+  ],
   "history": [
     {
       "revision": 1,
@@ -54,6 +61,35 @@
         "type": {
           "from": null,
           "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-27T16:04:54.927433+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-27T16:07:34.322910+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "ffb8f8f9-7fbd-4fee-a71d-fd5e210807e1",
+            "at": "2026-11-27T16:07:34.322910+00:00",
+            "actor": "builder",
+            "body": "Progress so far (decision not yet recorded): (1) The CLI uses the Store directly and never calls the HTTP API, so a token affects only the browser UI and direct API callers such as the README curl examples, not agents using the CLI. (2) app.js makes same-origin fetch calls to /api, so a token in the opened URL could be exchanged on first load for an HttpOnly, SameSite=Strict cookie and stripped from the address bar by a redirect, keeping it out of history and away from page script. (3) Browsers scope cookies by host, not port, so two agent-plan ui instances for different repositories on 127.0.0.1 would overwrite one shared cookie name; the cookie name must be per port or per run. (4) Referrer-Policy: no-referrer from PLAN-54 already stops a URL token leaking via the Referer header. Still open: how non-browser clients present the token (Authorization header with the token printed at startup, or a user-only token file outside .work), and stating what stays out of scope, since processes running as the same OS user can read the terminal output."
+          }
         }
       }
     }

@@ -9,11 +9,18 @@
     "Collisions are prevented or detected before merge"
   ],
   "dependencies": [],
-  "status": "pending",
-  "revision": 1,
+  "status": "blocked",
+  "revision": 3,
   "created_at": "2026-11-26T16:44:26.578914+00:00",
-  "updated_at": "2026-11-26T16:44:26.578914+00:00",
-  "comments": [],
+  "updated_at": "2026-11-27T16:07:40.545866+00:00",
+  "comments": [
+    {
+      "id": "d30be5e2-695a-4db9-9aaa-39e8ebf4cc9d",
+      "at": "2026-11-27T16:07:40.407491+00:00",
+      "actor": "planner",
+      "body": "Blocked: we have not yet designed enough of how collision-resistant planning, agent ergonomics and plan maintenance should work to start implementing them. Do not start implementation tasks under this epic until that design is agreed and recorded here; then return it to To do."
+    }
+  ],
   "history": [
     {
       "revision": 1,
@@ -54,6 +61,35 @@
         "type": {
           "from": null,
           "to": "epic"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-27T16:07:40.407491+00:00",
+      "actor": "planner",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "d30be5e2-695a-4db9-9aaa-39e8ebf4cc9d",
+            "at": "2026-11-27T16:07:40.407491+00:00",
+            "actor": "planner",
+            "body": "Blocked: we have not yet designed enough of how collision-resistant planning, agent ergonomics and plan maintenance should work to start implementing them. Do not start implementation tasks under this epic until that design is agreed and recorded here; then return it to To do."
+          }
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-27T16:07:40.545866+00:00",
+      "actor": "planner",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "blocked"
         }
       }
     }

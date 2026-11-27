@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-110",
+  "type": "task",
+  "parent_id": "PLAN-108",
+  "title": "Add the pending review status to the store",
+  "description": "Extend STATUSES and the default creation status in agent_plan/store.py, enforce the agreed transitions, keep unreviewed items out of ready, and handle existing data as decided.",
+  "acceptance_criteria": [
+    "Store tests cover the default status, allowed and rejected transitions, and readiness of unreviewed items",
+    "validate passes on this repository's existing backlog after the change"
+  ],
+  "dependencies": [
+    "PLAN-109"
+  ],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-27T16:07:52.846579+00:00",
+  "updated_at": "2026-11-27T16:07:52.846579+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-27T16:07:52.846579+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Store tests cover the default status, allowed and rejected transitions, and readiness of unreviewed items",
+            "validate passes on this repository's existing backlog after the change"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-109"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Extend STATUSES and the default creation status in agent_plan/store.py, enforce the agreed transitions, keep unreviewed items out of ready, and handle existing data as decided."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-110"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-108"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Add the pending review status to the store"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

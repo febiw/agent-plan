@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-111",
+  "type": "task",
+  "parent_id": "PLAN-108",
+  "title": "Support review in the CLI and HTTP API",
+  "description": "Expose the status through create, update, list --status and the item routes in agent_plan/cli.py and agent_plan/server.py, adding a dedicated review action if the design calls for one.",
+  "acceptance_criteria": [
+    "CLI and API tests approve and return an item with revision checks",
+    "list --ready never returns items awaiting review"
+  ],
+  "dependencies": [
+    "PLAN-110"
+  ],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-27T16:07:52.921145+00:00",
+  "updated_at": "2026-11-27T16:07:52.921145+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-27T16:07:52.921145+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "CLI and API tests approve and return an item with revision checks",
+            "list --ready never returns items awaiting review"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-110"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Expose the status through create, update, list --status and the item routes in agent_plan/cli.py and agent_plan/server.py, adding a dedicated review action if the design calls for one."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-111"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-108"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Support review in the CLI and HTTP API"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}

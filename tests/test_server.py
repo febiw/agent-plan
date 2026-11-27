@@ -6,7 +6,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from agent_plan.server import DEFAULT_PORT, _bind, make_server
+from agent_plan.server import DEFAULT_PORT, SECURITY_HEADERS, _bind, make_server
 from agent_plan.store import Store
 
 
@@ -93,6 +93,35 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(status, 404)
         status, _, _ = self.request("/../store.py")
         self.assertEqual(status, 404)
+
+    def test_security_headers_on_every_response_type(self):
+        self.store.create({"type": "phase", "title": "MVP"})
+        cases = [
+            ("json 200", "/api/project", "GET", None, None, 200),
+            ("json 201", "/api/items", "POST", {"type": "phase", "title": "Beta"}, None, 201),
+            ("json 400", "/api/items", "POST", [], None, 400),
+            ("json 403", "/api/items", "GET", None, {"Origin": "https://untrusted.example"}, 403),
+            ("json 404", "/api/items/APP-999", "GET", None, None, 404),
+            ("json 409", "/api/items/APP-1", "PATCH", {"title": "Stale", "revision": 99}, None, 409),
+            ("html", "/", "GET", None, None, 200),
+            ("javascript", "/app.js", "GET", None, None, 200),
+            ("css", "/style.css", "GET", None, None, 200),
+            ("send_error", "/api/items", "DELETE", None, None, 501),
+        ]
+        for name, path, method, body, headers, expected in cases:
+            with self.subTest(name):
+                status, _, response_headers = self.request(path, method, body, headers)
+                self.assertEqual(status, expected)
+                for header, value in SECURITY_HEADERS.items():
+                    self.assertEqual(response_headers[header], value, header)
+        self.store.project_path.write_text("{broken", encoding="utf-8")
+        status, _, response_headers = self.request("/api/project")
+        self.assertEqual(status, 500)
+        for header, value in SECURITY_HEADERS.items():
+            self.assertEqual(response_headers[header], value, header)
+        self.assertEqual(response_headers["Referrer-Policy"], "no-referrer")
+        self.assertEqual(response_headers["Cross-Origin-Resource-Policy"], "same-origin")
+        self.assertIn("camera=()", response_headers["Permissions-Policy"])
 
     def test_default_port_falls_back_when_occupied(self):
         try:

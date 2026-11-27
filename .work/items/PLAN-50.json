@@ -10,10 +10,10 @@
     "Sensitive data is caught before it reaches work-item files"
   ],
   "dependencies": [],
-  "status": "pending",
-  "revision": 1,
+  "status": "in_progress",
+  "revision": 2,
   "created_at": "2026-11-26T16:44:26.075774+00:00",
-  "updated_at": "2026-11-26T16:44:26.075774+00:00",
+  "updated_at": "2026-11-27T16:04:54.530083+00:00",
   "comments": [],
   "history": [
     {
@@ -56,6 +56,18 @@
         "type": {
           "from": null,
           "to": "epic"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-27T16:04:54.530083+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
         }
       }
     }

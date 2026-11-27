@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-107",
+  "type": "epic",
+  "parent_id": "PLAN-86",
+  "title": "Review newly created work before it starts",
+  "description": "New work items often need elaboration, more detailed design and a check that the task breakdown aligns with the direction of the system before anyone implements them. Introduce a pending review first state so new items are triaged before they become ready.",
+  "acceptance_criteria": [
+    "Newly created items start in pending review and are not offered as ready work until reviewed",
+    "A reviewer can approve an item into To do or return it with a recorded reason"
+  ],
+  "dependencies": [],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-27T16:07:52.626407+00:00",
+  "updated_at": "2026-11-27T16:07:52.626407+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-27T16:07:52.626407+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Newly created items start in pending review and are not offered as ready work until reviewed",
+            "A reviewer can approve an item into To do or return it with a recorded reason"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": []
+        },
+        "description": {
+          "from": null,
+          "to": "New work items often need elaboration, more detailed design and a check that the task breakdown aligns with the direction of the system before anyone implements them. Introduce a pending review first state so new items are triaged before they become ready."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-107"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-86"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Review newly created work before it starts"
+        },
+        "type": {
+          "from": null,
+          "to": "epic"
+        }
+      }
+    }
+  ]
+}

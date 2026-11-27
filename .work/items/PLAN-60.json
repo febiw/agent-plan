@@ -10,11 +10,18 @@
     "A test covers both cases"
   ],
   "dependencies": [],
-  "status": "pending",
-  "revision": 1,
+  "status": "done",
+  "revision": 4,
   "created_at": "2026-11-26T16:44:26.206908+00:00",
-  "updated_at": "2026-11-26T16:44:26.206908+00:00",
-  "comments": [],
+  "updated_at": "2026-11-27T16:07:34.169031+00:00",
+  "comments": [
+    {
+      "id": "fe7dda90-54b9-4e95-b112-dcd0d78f8b8e",
+      "at": "2026-11-27T16:07:34.025729+00:00",
+      "actor": "builder",
+      "body": "Store now resolves only the parents of --root, so a symlinked work directory is detected instead of silently followed. Every locked operation refuses a symlinked work directory, items directory, project.json or lock file with an explicit storage error; item and project files are opened with O_NOFOLLOW and the lock file is created with O_NOFOLLOW. test_symlinked_work_directories_and_item_files_are_refused covers a linked item file, a linked items directory and a linked work directory, and checks nothing is written through the links; it fails against the previous code. Full unit suite passes and validate passes on this repository's backlog. README updated."
+    }
+  ],
   "history": [
     {
       "revision": 1,
@@ -56,6 +63,47 @@
         "type": {
           "from": null,
           "to": "task"
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-27T16:04:54.847982+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "pending",
+          "to": "in_progress"
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-27T16:07:34.025729+00:00",
+      "actor": "builder",
+      "action": "commented",
+      "changes": {
+        "comment": {
+          "from": null,
+          "to": {
+            "id": "fe7dda90-54b9-4e95-b112-dcd0d78f8b8e",
+            "at": "2026-11-27T16:07:34.025729+00:00",
+            "actor": "builder",
+            "body": "Store now resolves only the parents of --root, so a symlinked work directory is detected instead of silently followed. Every locked operation refuses a symlinked work directory, items directory, project.json or lock file with an explicit storage error; item and project files are opened with O_NOFOLLOW and the lock file is created with O_NOFOLLOW. test_symlinked_work_directories_and_item_files_are_refused covers a linked item file, a linked items directory and a linked work directory, and checks nothing is written through the links; it fails against the previous code. Full unit suite passes and validate passes on this repository's backlog. README updated."
+          }
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-27T16:07:34.169031+00:00",
+      "actor": "builder",
+      "action": "updated",
+      "changes": {
+        "status": {
+          "from": "in_progress",
+          "to": "done"
         }
       }
     }

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "PLAN-112",
+  "type": "task",
+  "parent_id": "PLAN-108",
+  "title": "Show and act on items awaiting review in the UI",
+  "description": "Add a Pending review label, board column and filter in agent_plan/web, and let people approve an item or return it with a note from the details panel.",
+  "acceptance_criteria": [
+    "Plan and Board views label items awaiting review",
+    "A reviewer can approve or return an item from the details panel, attributed to their name"
+  ],
+  "dependencies": [
+    "PLAN-111"
+  ],
+  "status": "pending",
+  "revision": 1,
+  "created_at": "2026-11-27T16:07:52.991251+00:00",
+  "updated_at": "2026-11-27T16:07:52.991251+00:00",
+  "comments": [],
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-27T16:07:52.991251+00:00",
+      "actor": "planner",
+      "action": "created",
+      "changes": {
+        "acceptance_criteria": {
+          "from": null,
+          "to": [
+            "Plan and Board views label items awaiting review",
+            "A reviewer can approve or return an item from the details panel, attributed to their name"
+          ]
+        },
+        "dependencies": {
+          "from": null,
+          "to": [
+            "PLAN-111"
+          ]
+        },
+        "description": {
+          "from": null,
+          "to": "Add a Pending review label, board column and filter in agent_plan/web, and let people approve an item or return it with a note from the details panel."
+        },
+        "id": {
+          "from": null,
+          "to": "PLAN-112"
+        },
+        "parent_id": {
+          "from": null,
+          "to": "PLAN-108"
+        },
+        "status": {
+          "from": null,
+          "to": "pending"
+        },
+        "title": {
+          "from": null,
+          "to": "Show and act on items awaiting review in the UI"
+        },
+        "type": {
+          "from": null,
+          "to": "task"
+        }
+      }
+    }
+  ]
+}
